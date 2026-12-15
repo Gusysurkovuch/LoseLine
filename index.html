@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -11,7 +11,7 @@
 <script>
 /* Telegram кеширует Mini App по URL — принудительно обновляем версию. */
 (function () {
-  var V = '20261213c';
+  var V = '20261215a';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== V) {
@@ -26,7 +26,7 @@
 })();
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=20261213c">
+<link rel="stylesheet" href="css/style.css?v=20261215a">
 <!-- Критичные правила fullscreen лежат прямо в HTML: внешний CSS может
      закешироваться Telegram, а игра всё равно должна занимать весь экран. -->
 <style id="runner-critical-css">
@@ -142,16 +142,7 @@
         <span class="gc-title">Холдем</span>
         <span class="gc-desc">Техасский холдем · блайнды · без лимита · туториал</span>
         <span class="gc-play">Играть →</span>
-      </button>
-
-      <button class="game-card gc-plane" data-game="plane">
-        <span class="gc-emoji">✈️</span>
-        <span class="gc-title">Самолётик</span>
-        <span class="gc-desc">Ставка · множитель · площадка · вода · авто</span>
-        <span class="gc-play">Лететь →</span>
-      </button>
-
-      <button class="game-card gc-runner" data-game="runner">
+      </button><button class="game-card gc-runner" data-game="runner">
         <span class="gc-emoji">🏃</span>
         <span class="gc-title">Побег по крышам</span>
         <span class="gc-desc">3 полосы · монеты · временные ×2 / ×3 / ×5 / ×10</span>
@@ -432,74 +423,9 @@
     <p class="hint promo-status" id="promoStatus">Введи промокод и нажми «Активировать».</p>
   </main>
 
-  <!-- ================= САМОЛЁТИК ================= -->
-  <main id="screen-plane" class="screen">
-    <div class="game-head">
-      <h2>✈️ Самолётик</h2>
-      <p class="hint">Автополёт · множитель растёт · каменный остров · море</p>
-    </div>
-
-    <div class="plane-hud">
-      <div class="plane-stat"><span>МНОЖИТЕЛЬ</span><b id="planeMult">×1</b></div>
-      <div class="plane-stat"><span>ВЫИГРЫШ</span><b id="planeCollected">100 🪙</b></div>
-      <div class="plane-stat"><span>ПУТЬ</span><b id="planeProgressTxt">0%</b></div>
-      <div class="plane-stat"><span>БАЛАНС</span><b><span data-balance>0</span> 🪙</b></div>
-    </div>
-
-    <div class="plane-stage" id="planeStage">
-      <canvas id="planeCanvas" aria-label="Ракета над морем, каменный остров и посадочная площадка"></canvas>
-      <div class="plane-progress"><i id="planeProgressBar"></i></div>
-      <div class="plane-idle-tip" id="planeIdleTip">Ставка · «Играть» · ракета летит сама</div>
-    </div>
-
-    <div class="plane-toolbar">
-      <div class="plane-speed" aria-label="Скорость показа">
-        <button id="planeSpeedDown" type="button" aria-label="Медленнее">−</button>
-        <b id="planeSpeedVal">1×</b>
-        <button id="planeSpeedUp" type="button" aria-label="Быстрее">+</button>
-      </div>
-      <button class="plane-chip" id="planeAutoBtn" type="button" aria-pressed="false">♾️ АВТО</button>
-    </div>
-
-    <div class="action-row">
-      <div class="bet-control" id="planeBet">
-        <button class="bc-btn" data-act="dec" aria-label="Уменьшить">−</button>
-        <div class="bc-value"><input class="bc-input" data-bet-input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="100" aria-label="Ставка в тугриках"><small>тугриков</small></div>
-        <button class="bc-btn" data-act="inc" aria-label="Увеличить">+</button>
-        <button class="bc-btn bc-max" data-act="max">MAX</button>
-      </div>
-      <button class="primary-btn" id="planeStartBtn">ИГРАТЬ</button>
-    </div>
-
-    <div class="plane-result hidden" id="planeResult">
-      <div class="plane-result-head">
-        <span class="plane-result-emoji" id="planeResultEmoji">🛬</span>
-        <div>
-          <b id="planeResultTitle">УСПЕШНАЯ ПОСАДКА</b>
-          <small id="planeResultSub">Ставка × множитель</small>
-        </div>
-      </div>
-      <div class="plane-result-rows" id="planeResultRows"></div>
-      <div class="plane-result-actions">
-        <button class="primary-btn" id="planeAgainBtn">ЕЩЁ РАЗ</button>
-        <button class="secondary-btn" id="planeMenuBtn">← В МЕНЮ</button>
-      </div>
-    </div>
-
-    <div class="plane-history-wrap">
-      <div class="plane-history-head">
-        <span>ПОСЛЕДНИЕ РАУНДЫ</span>
-        <button class="plane-history-clear" id="planeHistoryClear" type="button">Очистить</button>
-      </div>
-      <div class="plane-history" id="planeHistory"></div>
-    </div>
-
-    <p class="hint plane-help">Выбери ставку и нажми «Играть» — ракета летит сама. Множитель плавно растёт с расстоянием. Долетела до каменного острова — выплата «ставка × множитель». Упала в море — ставка сгорает. АВТО — серия полётов, скорость 0,5×–10× меняет только темп показа.</p>
-  </main>
-
   <!-- ================= РАННЕР 3D ================= -->
   <main id="screen-runner" class="screen screen-runner3d">
-    <iframe id="runner3dFrame" src="runner3d.html?v=20261213c" title="Побег по крышам — 3D" allow="fullscreen"></iframe>
+    <iframe id="runner3dFrame" src="runner3d.html?v=20261215a" title="Побег по крышам — 3D" allow="fullscreen"></iframe>
     <p class="hint runner-note">
       Монеты автоматически переводятся на баланс. Свайпы: влево/вправо — полоса, вверх — прыжок, вниз — подкат.
     </p>
@@ -598,7 +524,7 @@
   </main>
 
   <footer class="footer">
-    LoseLine · игры на виртуальные тугрики · 18+ · v4FULL15
+    LoseLine · игры на виртуальные тугрики · 18+ · v4FULL16
     <br>
     <button class="link-btn footer-link" id="legalFooterBtn">Условия и конфиденциальность</button>
   </footer>
@@ -728,19 +654,22 @@
   </div>
 </div>
 
-<script src="js/sound.js?v=20261213c"></script>
-<script src="js/cloud.js?v=20261213c"></script>
-<script src="js/app.js?v=20261213c"></script>
-<script src="js/privacy.js?v=20261213c"></script>
-<script src="js/slots.js?v=20261213c"></script>
-<script src="js/roulette.js?v=20261213c"></script>
-<script src="js/blackjack.js?v=20261213c"></script>
-<script src="js/poker.js?v=20261213c"></script>
-<script src="js/esports.js?v=20261213c"></script>
-<script src="js/bank.js?v=20261213c"></script>
-<script src="js/promo.js?v=20261213c"></script>
-<script src="js/admin.js?v=20261213c"></script>
-<script src="js/plane.js?v=20261213c"></script>
-<script src="js/runner.js?v=20261213c"></script>
+<script src="js/sound.js?v=20261215a"></script>
+<script src="js/cloud.js?v=20261215a"></script>
+<script src="js/app.js?v=20261215a"></script>
+<script src="js/privacy.js?v=20261215a"></script>
+<script src="js/slots.js?v=20261215a"></script>
+<script src="js/roulette.js?v=20261215a"></script>
+<script src="js/blackjack.js?v=20261215a"></script>
+<script src="js/poker.js?v=20261215a"></script>
+<script src="js/esports.js?v=20261215a"></script>
+<script src="js/bank.js?v=20261215a"></script>
+<script src="js/promo.js?v=20261215a"></script>
+<script src="js/admin.js?v=20261215a"></script>
+<script src="js/runner.js?v=20261215a"></script>
 </body>
 </html>
+
+
+
+

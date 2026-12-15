@@ -125,7 +125,7 @@
   .ctrl:active{transform:scale(.94); background:rgba(58,42,100,.9)}
 
   .pausebtn,.exitbtn{
-    position:absolute; top:calc(clamp(56px,10vw,70px) + 20px); z-index:7;
+    position:absolute; top:calc(clamp(56px,10vw,70px) + 20px); z-index:30;
     width:clamp(34px,9.5vw,40px); height:clamp(30px,8.5vw,36px); border-radius:11px;
     cursor:pointer; touch-action:manipulation;
     border:1px solid rgba(140,110,220,.45); background:rgba(18,14,36,.82); color:#c9bff0;
@@ -245,8 +245,29 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const fmt = (n) => Math.floor(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 
 function toParent(type, payload) {
-  if (window.parent === window) return;
-  try { window.parent.postMessage(Object.assign({ type: MSG + type }, payload || {}), '*'); } catch (e) {}
+  const msg = Object.assign({ type: MSG + type }, payload || {});
+  try { window.parent.postMessage(msg, '*'); } catch (e) {}
+
+  // Прямой same-origin fallback: в некоторых WebView postMessage из iframe теряется.
+  try {
+    const P = window.parent;
+    if (!P || P === window) return;
+    if (type === 'exit') {
+      if (P.Runner && P.Runner.__drain) P.Runner.__drain();
+      if (P.App && P.App.showScreen) P.App.showScreen('menu');
+    } else if (type === 'reward') {
+      if (P.Runner && P.Runner.__credit) P.Runner.__credit(payload && payload.id, payload && payload.amount);
+    } else if (type === 'toast') {
+      if (P.App && P.App.toast) P.App.toast(String(payload && payload.text || ''));
+    } else if (type === 'requestfullscreen') {
+      if (P.App && P.App.expandMiniApp) P.App.expandMiniApp();
+    } else if (type === 'ready') {
+      // Ответим актуальным балансом, если мост доступен.
+      if (P.App && P.State && typeof P.App.State.balance === 'number') {
+        /* no-op: родитель сам шлёт balance */
+      }
+    }
+  } catch (e) {}
 }
 
 /* ---------- Рендерер, сцена, камера ---------- */

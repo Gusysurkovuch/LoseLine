@@ -1,0 +1,668 @@
+﻿<!DOCTYPE html>
+<html lang="ru" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh; overflow: hidden !important; height: 100% !important; margin: 0px !important; padding: 0px !important;"><head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<title>RTEST</title>
+<script>
+/* Telegram ╨║╨╡╤И╨╕╤А╤Г╨╡╤В Mini App ╨┐╨╛ URL тАФ ╨┐╤А╨╕╨╜╤Г╨┤╨╕╤В╨╡╨╗╤М╨╜╨╛ ╨╛╨▒╨╜╨╛╨▓╨╗╤П╨╡╨╝ ╨▓╨╡╤А╤Б╨╕╤О. */
+(function () {
+  var V = '20261215a';
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.get('v') !== V) {
+      u.searchParams.set('v', V);
+      location.replace(u.toString());
+    }
+  } catch (e) {
+    if (location.search.indexOf('v=' + V) === -1) {
+      location.replace(location.href.split('?')[0] + '?v=' + V + location.hash);
+    }
+  }
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;ЁЯОо&lt;/text&gt;&lt;/svg&gt;">
+<link rel="stylesheet" href="css/style.css?v=20261215a">
+<!-- ╨Ъ╤А╨╕╤В╨╕╤З╨╜╤Л╨╡ ╨┐╤А╨░╨▓╨╕╨╗╨░ fullscreen ╨╗╨╡╨╢╨░╤В ╨┐╤А╤П╨╝╨╛ ╨▓ HTML: ╨▓╨╜╨╡╤И╨╜╨╕╨╣ CSS ╨╝╨╛╨╢╨╡╤В
+     ╨╖╨░╨║╨╡╤И╨╕╤А╨╛╨▓╨░╤В╤М╤Б╤П Telegram, ╨░ ╨╕╨│╤А╨░ ╨▓╤Б╤С ╤А╨░╨▓╨╜╨╛ ╨┤╨╛╨╗╨╢╨╜╨░ ╨╖╨░╨╜╨╕╨╝╨░╤В╤М ╨▓╨╡╤Б╤М ╤Н╨║╤А╨░╨╜. -->
+<style id="runner-critical-css">
+  /* ╨Э╨░ Android/Telegram WebView ╨┤╨╛╨║╤Г╨╝╨╡╨╜╤В ╤З╨░╤Б╤В╨╛ ┬л╤Б╤Е╨╗╨╛╨┐╤Л╨▓╨░╨╡╤В╤Б╤П┬╗ ╨▓╨╝╨╡╤Б╤В╨╛
+     ╨┐╤А╨╛╨║╤А╤Г╤В╨║╨╕. ╨Я╨╛╤Н╤В╨╛╨╝╤Г ╨┐╤А╨╛╨║╤А╤Г╤В╨║╨░ ╨▓╤Л╨╜╨╡╤Б╨╡╨╜╨░ ╨▓ ╨╛╤В╨┤╨╡╨╗╤М╨╜╤Л╨╣ ╨║╨╛╨╜╤В╨╡╨╣╨╜╨╡╤А .app:
+     ╨╛╨╜ ╨▓╤Б╨╡╨│╨┤╨░ ╨▓╤Л╤Б╨╛╤В╨╛╨╣ ╤Б ╨▓╨╕╨┤╨╕╨╝╤Л╨╣ ╤Н╨║╤А╨░╨╜ ╨╕ ╨╗╨╕╤Б╤В╨░╨╡╤В╤Б╤П ╨┐╨░╨╗╤М╤Ж╨╡╨╝. */
+  html,body{
+    max-width:100%; height:100%;
+    margin:0; padding:0;
+    overflow:hidden; overscroll-behavior:none;
+    touch-action:auto;
+  }
+  .app{
+    height:100vh;
+    height:var(--tg-viewport-stable-height,100vh);
+    height:100dvh;
+    overflow-x:hidden; overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:contain;
+    touch-action:pan-y;
+  }
+  body.legal-open .app,
+  body.runner-active .app{overflow:hidden}
+  #screen-runner{
+    position:fixed !important; inset:0 !important; left:0 !important; top:0 !important;
+    right:0 !important; bottom:0 !important;
+    display:none !important; width:100vw !important;
+    height:100vh !important;
+    height:var(--tg-viewport-stable-height,100vh) !important;
+    height:100dvh !important;
+    margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important;
+    box-shadow:none !important; overflow:hidden !important;
+    animation:none !important; transform:none !important; z-index:2147483646 !important;
+  }
+  #screen-runner.active{display:block !important}
+  #runner3dFrame{
+    position:fixed !important; inset:0 !important; left:0 !important; top:0 !important;
+    right:0 !important; bottom:0 !important;
+    display:block !important; width:100vw !important;
+    height:100vh !important;
+    height:var(--tg-viewport-stable-height,100vh) !important;
+    height:100dvh !important;
+    margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important;
+    box-shadow:none !important; background:#070614 !important;
+    touch-action:none !important; overscroll-behavior:none !important;
+    z-index:2147483647 !important;
+  }
+  .screen-runner3d .runner-note{display:none !important}
+  body.runner-active{overflow:hidden !important; margin:0 !important; padding:0 !important; max-width:100% !important}
+  body.runner-active .app{
+    max-width:none !important; width:100vw !important; margin:0 !important; padding:0 !important;
+    height:100vh !important;
+    height:var(--tg-viewport-stable-height,100vh) !important;
+    height:100dvh !important;
+    min-height:0 !important; overflow:hidden !important;
+  }
+  body.runner-active .topbar,
+  body.runner-active .footer{display:none !important}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body class="runner-active" style="overflow: hidden !important; margin: 0px !important; padding: 0px !important; width: 100vw !important; height: 487px !important; max-width: none !important;">
+<div class="app" style="position: static !important; display: block !important; max-width: none !important; width: 100vw !important; height: 487px !important; min-height: 0px !important; margin: 0px !important; padding: 0px !important; overflow: hidden !important;">
+
+  <header class="topbar" style="display: none !important;">
+    <button class="icon-btn" id="backBtn" aria-label="╨Э╨░╨╖╨░╨┤">тЖР</button>
+    <div class="brand" id="brand">ЁЯПГ ╨Я╨Ю╨С╨Х╨У ╨Я╨Ю ╨Ъ╨а╨л╨и╨Р╨Ь</div>
+    <div class="balance-pill bump" id="balancePill">
+      <span class="coin">ЁЯкЩ</span>
+      <span data-balance="">12&nbsp;200</span>
+    </div>
+    <button class="icon-btn sound-btn" id="soundBtn" aria-label="╨Т╤Л╨║╨╗╤О╤З╨╕╤В╤М ╨╖╨▓╤Г╨║" title="╨Ч╨▓╤Г╨║ ╨▓╨║╨╗╤О╤З╤С╨╜">ЁЯФК</button>
+  </header>
+
+  <!-- ================= ╨Ь╨Х╨Э╨о ================= -->
+  <main id="screen-menu" class="screen">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-title-row">
+        <h1>LoseLine</h1>
+        <div class="balance-pill hero-balance bump">
+          <span class="coin">ЁЯкЩ</span>
+          <span data-balance="">12&nbsp;200</span>
+        </div>
+      </div>
+      <p class="sub">╨Ш╨│╤А╤Л ╨╕ ╨░╤А╨║╨░╨┤╤Л ╨╜╨░ ╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╡ ╤В╤Г╨│╤А╨╕╨║╨╕. ╨Э╨╕╨║╨░╨║╨╕╤Е ╤А╨╡╨░╨╗╤М╨╜╤Л╤Е ╨┤╨╡╨╜╨╡╨│ ╨╕ ╨╖╨▓╤С╨╖╨┤.</p>
+    </div>
+
+    <div class="games">
+      <button class="game-card gc-slots" data-game="slots">
+        <span class="gc-emoji">ЁЯП║</span>
+        <span class="gc-title">╨Я╨╕╤А╨░╨╝╨╕╨┤╨░ ╤Г╨┤╨░╤З╨╕</span>
+        <span class="gc-desc">5 ╨▒╨░╤А╨░╨▒╨░╨╜╨╛╨▓ ┬╖ 20 ╨╗╨╕╨╜╨╕╨╣ ┬╖ ╤Д╤А╨╕╤Б╨┐╨╕╨╜╤Л</span>
+        <span class="gc-play">╨Ш╨│╤А╨░╤В╤М тЖТ</span>
+      </button>
+
+      <button class="game-card gc-roulette" data-game="roulette">
+        <span class="gc-emoji">ЁЯОб</span>
+        <span class="gc-title">╨а╤Г╨╗╨╡╤В╨║╨░</span>
+        <span class="gc-desc">╨Ъ╤А╨░╤Б╨╜╨╛╨╡ / ╤З╤С╤А╨╜╨╛╨╡ ┬╖ ╨╖╨╡╤А╨╛ ┬╖ ╤З╤С╤В/╨╜╨╡╤З╨╡╤В</span>
+        <span class="gc-play">╨Ш╨│╤А╨░╤В╤М тЖТ</span>
+      </button>
+
+      <button class="game-card gc-blackjack" data-game="blackjack">
+        <span class="gc-emoji">ЁЯГП</span>
+        <span class="gc-title">╨С╨╗╤Н╨║╨┤╨╢╨╡╨║</span>
+        <span class="gc-desc">21 ┬╖ ╨┤╨╕╨╗╨╡╤А ╤Б╤В╨╛╨╕╤В ╨╜╨░ 17 ┬╖ BJ ╨┐╨╗╨░╤В╨╕╤В 3:2</span>
+        <span class="gc-play">╨Ш╨│╤А╨░╤В╤М тЖТ</span>
+      </button>
+
+      <button class="game-card gc-poker" data-game="poker">
+        <span class="gc-emoji">тЩая╕П</span>
+        <span class="gc-title">╨е╨╛╨╗╨┤╨╡╨╝</span>
+        <span class="gc-desc">╨в╨╡╤Е╨░╤Б╤Б╨║╨╕╨╣ ╤Е╨╛╨╗╨┤╨╡╨╝ ┬╖ ╨▒╨╗╨░╨╣╨╜╨┤╤Л ┬╖ ╨▒╨╡╨╖ ╨╗╨╕╨╝╨╕╤В╨░ ┬╖ ╤В╤Г╤В╨╛╤А╨╕╨░╨╗</span>
+        <span class="gc-play">╨Ш╨│╤А╨░╤В╤М тЖТ</span>
+      </button><button class="game-card gc-runner" data-game="runner">
+        <span class="gc-emoji">ЁЯПГ</span>
+        <span class="gc-title">╨Я╨╛╨▒╨╡╨│ ╨┐╨╛ ╨║╤А╤Л╤И╨░╨╝</span>
+        <span class="gc-desc">3 ╨┐╨╛╨╗╨╛╤Б╤Л ┬╖ ╨╝╨╛╨╜╨╡╤В╤Л ┬╖ ╨▓╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╡ ├Ч2 / ├Ч3 / ├Ч5 / ├Ч10</span>
+        <span class="gc-play">╨С╨╡╨╢╨░╤В╤М тЖТ</span>
+      </button>
+
+      <button class="game-card gc-esports" data-game="esports">
+        <span class="gc-emoji">ЁЯОо</span>
+        <span class="gc-title">╨Ъ╨╕╨▒╨╡╤А╤Б╨┐╨╛╤А╤В</span>
+        <span class="gc-desc">Dota 2 ╨╕ CS2 ┬╖ ╤Б╤В╨░╨▓╨║╨╕ ╨╜╨░ ╨║╨╛╨╝╨░╨╜╨┤╤Л ┬╖ ╤В╤А╨░╨╜╤Б╨╗╤П╤Ж╨╕╨╕</span>
+        <span class="gc-play">╨б╨╝╨╛╤В╤А╨╡╤В╤М тЖТ</span>
+      </button>
+    </div>
+
+    <div class="menu-actions">
+      <button class="ghost-btn" id="bonusBtn">ЁЯОБ ╨С╨╛╨╜╤Г╤Б: 1 000 000 тАУ 100 000 000</button>
+      <button class="ghost-btn" data-game="bank">ЁЯПж ╨С╨░╨╜╨║</button>
+      <button class="ghost-btn" data-game="promo">ЁЯОЯя╕П ╨Я╤А╨╛╨╝╨╛╨║╨╛╨┤</button>
+      <button class="ghost-btn wide" id="legalBtn">ЁЯУД ╨г╤Б╨╗╨╛╨▓╨╕╤П ╨╕ ╨║╨╛╨╜╤Д╨╕╨┤╨╡╨╜╤Ж╨╕╨░╨╗╤М╨╜╨╛╤Б╤В╤М</button>
+      <button class="ghost-btn wide hidden" id="adminBtn" data-game="admin">ЁЯЫбя╕П ╨Р╨┤╨╝╨╕╨╜-╨┐╨░╨╜╨╡╨╗╤М</button>
+    </div>
+
+    <p class="disclaimer">
+      ╨в╤Г╨│╤А╨╕╨║╨╕ тАФ ╨╕╨│╤А╨╛╨▓╨░╤П ╨▓╨░╨╗╤О╤В╨░ ╨▒╨╡╨╖ ╨┤╨╡╨╜╨╡╨╢╨╜╨╛╨╣ ╤Ж╨╡╨╜╨╜╨╛╤Б╤В╨╕. ╨Ш╤Е ╨╜╨╡╨╗╤М╨╖╤П ╨║╤Г╨┐╨╕╤В╤М, ╨┐╤А╨╛╨┤╨░╤В╤М,
+      ╨┐╨╡╤А╨╡╨┤╨░╤В╤М ╨╕╨╗╨╕ ╨╛╨▒╨╝╨╡╨╜╤П╤В╤М; ╨╜╨░╤А╤Г╤И╨╡╨╜╨╕╨╡ ╨▓╨╡╨┤╤С╤В ╨║ ╨▒╨░╨╜╤Г. ╨Я╤А╨╕╨╗╨╛╨╢╨╡╨╜╨╕╨╡ ╨╜╨╡ ╨┐╤А╨╕╨╜╨╕╨╝╨░╨╡╤В ╨┐╨╗╨░╤В╨╡╨╢╨╕
+      ╨╕ ╨╜╨╡ ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В Telegram Stars. 18+.
+    </p>
+  </main>
+
+  <!-- ================= ╨б╨Ы╨Ю╨в╨л ================= -->
+  <main id="screen-slots" class="screen">
+    <div class="game-head">
+      <h2>ЁЯП║ ╨Я╨╕╤А╨░╨╝╨╕╨┤╨░ ╤Г╨┤╨░╤З╨╕</h2>
+      <p class="hint">20 ╨╗╨╕╨╜╨╕╨╣ ┬╖ ЁЯП║ ╨╖╨░╨╝╨╡╨╜╤П╨╡╤В ╨╗╤О╨▒╤Л╨╡ ╤Б╨╕╨╝╨▓╨╛╨╗╤Л ┬╖ ЁЯк▓ ├Ч3 ╨┤╨░╤С╤В 10 ╤Д╤А╨╕╤Б╨┐╨╕╨╜╨╛╨▓</p>
+    </div>
+
+    <div class="slot-machine" id="slotMachine">
+      <div class="machine-top">
+        <div class="machine-title">╨Я╨╕╤А╨░╨╝╨╕╨┤╨░ ╤Г╨┤╨░╤З╨╕</div>
+        <div class="machine-meters">
+          <div class="meter"><span>╨б╨в╨Р╨Т╨Ъ╨Р</span><b><i id="slotBetLabel">100</i> ЁЯкЩ</b></div>
+          <div class="meter win"><span>╨Т╨л╨Ш╨У╨а╨л╨и</span><b><i id="slotWinValue">0</i> ЁЯкЩ</b></div>
+        </div>
+      </div>
+      <div class="free-banner hidden" id="freeBanner">
+        ╨д╨а╨Ш╨б╨Я╨Ш╨Э╨л: <b id="freeLeft">0</b> ┬╖ ╨▓╤Л╨╕╨│╤А╤Л╤И ├Ч2
+      </div>
+      <div class="reels-frame" id="reelsFrame">
+        <div class="reels" id="reels"><div class="reel-col"><div class="reel-strip"><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">J</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">A</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-card card-sym">K</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">10</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-eye">ЁЯСБя╕П</div><div class="cell s-card card-sym">A</div><div class="cell s-ankh">тШе</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-ankh">тШе</div><div class="cell s-card card-sym">K</div></div></div><div class="reel-col"><div class="reel-strip"><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">J</div><div class="cell s-ankh">тШе</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">K</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">Q</div><div class="cell s-eye">ЁЯСБя╕П</div><div class="cell s-card card-sym">K</div><div class="cell s-ankh">тШе</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">10</div><div class="cell s-snake">ЁЯРН</div></div></div><div class="reel-col"><div class="reel-strip"><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-eye">ЁЯСБя╕П</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-card card-sym">K</div><div class="cell s-eye">ЁЯСБя╕П</div><div class="cell s-card card-sym">A</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">10</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">A</div><div class="cell s-eye">ЁЯСБя╕П</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">10</div><div class="cell s-ankh">тШе</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">K</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-card card-sym">Q</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-scatter">ЁЯк▓</div><div class="cell s-card card-sym">Q</div></div></div><div class="reel-col"><div class="reel-strip"><div class="cell s-card card-sym">Q</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">K</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">10</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">Q</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">10</div></div></div><div class="reel-col"><div class="reel-strip"><div class="cell s-card card-sym">J</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">K</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-scatter">ЁЯк▓</div><div class="cell s-card card-sym">K</div><div class="cell s-card card-sym">J</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">J</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-urn">ЁЯП║</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-card card-sym">Q</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">A</div><div class="cell s-card card-sym">K</div><div class="cell s-snake">ЁЯРН</div><div class="cell s-card card-sym">10</div><div class="cell s-card card-sym">K</div><div class="cell s-scorpion">ЁЯжВ</div><div class="cell s-card card-sym">10</div></div></div></div>
+        <svg class="paylines-svg" id="paylines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="reels-shine"></div>
+      </div>
+      <div class="slot-status" id="slotStatus">╨Т╤Л╨▒╨╡╤А╨╕ ╤Б╤В╨░╨▓╨║╤Г ╨╕ ╨║╤А╤Г╤В╨╕</div>
+    </div>
+
+    <div class="action-row">
+      <div class="bet-control" id="slotsBet">
+        <button class="bc-btn" data-act="dec" aria-label="╨г╨╝╨╡╨╜╤М╤И╨╕╤В╤М">тИТ</button>
+        <div class="bc-value"><input class="bc-input" data-bet-input="" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="100" aria-label="╨б╤В╨░╨▓╨║╨░ ╨▓ ╤В╤Г╨│╤А╨╕╨║╨░╤Е"><small>╤В╤Г╨│╤А╨╕╨║╨╛╨▓</small></div>
+        <button class="bc-btn" data-act="inc" aria-label="╨г╨▓╨╡╨╗╨╕╤З╨╕╤В╤М">+</button>
+        <button class="bc-btn bc-max" data-act="max">MAX</button>
+      </div>
+      <button class="primary-btn" id="spinBtn">╨Ъ╨а╨г╨в╨Ш╨в╨м</button>
+    </div>
+
+    <div class="auto-row">
+      <button class="secondary-btn wide auto-btn" id="autoSpinBtn">тЩ╛я╕П ╨Р╨Т╨в╨Ю-╨Я╨а╨Ю╨Ъ╨а╨г╨в╨Ъ╨Р</button>
+    </div>
+
+    <details class="paytable">
+      <summary>╨в╨░╨▒╨╗╨╕╤Ж╨░ ╨▓╤Л╨┐╨╗╨░╤В (╨╖╨░ ╨╗╨╕╨╜╨╕╤О)</summary>
+      <div id="paytableList" class="paytable-grid"><div class="pt-row"><span>ЁЯП║ ╨Я╨╕╤А╨░╨╝╨╕╨┤╨░ (╨▓╨░╨╣╨╗╨┤)</span><span>200 / 1500 / 7500├Ч</span></div><div class="pt-row"><span>ЁЯк▓ ╨б╨║╨░╤А╨░╨▒╨╡╨╣</span><span>3/3├Ч ┬╖ 4/15├Ч ┬╖ 5/75├Ч ╤Б╤В╨░╨▓╨║╨╕</span></div><div class="pt-row"><span>тШе ╨Р╨╜╤Е</span><span>150 / 600 / 3000├Ч</span></div><div class="pt-row"><span>ЁЯСБя╕П ╨Ю╨║╨╛ ╨е╨╛╤А╨░</span><span>120 / 450 / 1800├Ч</span></div><div class="pt-row"><span>ЁЯРН ╨Ч╨╝╨╡╤П</span><span>75 / 300 / 1200├Ч</span></div><div class="pt-row"><span>ЁЯжВ ╨б╨║╨╛╤А╨┐╨╕╨╛╨╜</span><span>60 / 225 / 900├Ч</span></div><div class="pt-row"><span>ЁЯП║ ╨Р╨╝╤Д╨╛╤А╨░</span><span>45 / 180 / 750├Ч</span></div><div class="pt-row"><span>A ╨в╤Г╨╖</span><span>30 / 120 / 450├Ч</span></div><div class="pt-row"><span>K ╨Ъ╨╛╤А╨╛╨╗╤М</span><span>30 / 90 / 375├Ч</span></div><div class="pt-row"><span>Q ╨Ф╨░╨╝╨░</span><span>22 / 75 / 300├Ч</span></div><div class="pt-row"><span>J ╨Т╨░╨╗╨╡╤В</span><span>22 / 60 / 225├Ч</span></div><div class="pt-row"><span>10 ╨Ф╨╡╤Б╤П╤В╨║╨░</span><span>15 / 45 / 180├Ч</span></div></div>
+      <p class="paytable-note">╨Т╤Л╨┐╨╗╨░╤В╤Л ╤Г╨║╨░╨╖╨░╨╜╤Л ╨╝╨╜╨╛╨╢╨╕╤В╨╡╨╗╨╡╨╝ ╨║ ╤Б╤В╨░╨▓╨║╨╡ ╨╜╨░ ╨╗╨╕╨╜╨╕╤О (╨╛╨▒╤Й╨░╤П ╤Б╤В╨░╨▓╨║╨░ / 20).</p>
+    </details>
+  </main>
+
+  <!-- ================= ╨а╨г╨Ы╨Х╨в╨Ъ╨Р ================= -->
+  <main id="screen-roulette" class="screen">
+    <div class="game-head">
+      <h2>ЁЯОб ╨а╤Г╨╗╨╡╤В╨║╨░</h2>
+      <p class="hint">37 ╤З╨╕╤Б╨╡╨╗ (0тАУ36) ┬╖ ╨║╤А╨░╤Б╨╜╨╛╨╡/╤З╤С╤А╨╜╨╛╨╡ ╨╕ ╤З╤С╤В/╨╜╨╡╤З╨╡╤В ╨┐╨╗╨░╤В╤П╤В 1:1 ┬╖ ╨╖╨╡╤А╨╛ 35:1</p>
+    </div>
+
+    <div class="wheel-wrap">
+      <div class="wheel-pointer"></div>
+      <div class="wheel-rotor" id="wheelRotor">
+        <svg id="wheelSvg" viewBox="-100 -100 200 200" aria-hidden="true" class="idle"><circle r="99" fill="#2a2038" stroke="#5a4718" stroke-width="2.5"></circle><path d="M 0 0 L 0.00 -96.00 A 96 96 0 0 1 16.22 -94.62 Z" fill="#1c7a4d" stroke="#0a0812" stroke-width="0.6"></path><text x="6.70" y="-78.72" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(4.86 6.70 -78.72)">0</text><path d="M 0 0 L 16.22 -94.62 A 96 96 0 0 1 31.98 -90.52 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="19.91" y="-76.45" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(14.59 19.91 -76.45)">32</text><path d="M 0 0 L 31.98 -90.52 A 96 96 0 0 1 46.82 -83.81 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="32.54" y="-71.99" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(24.32 32.54 -71.99)">15</text><path d="M 0 0 L 46.82 -83.81 A 96 96 0 0 1 60.31 -74.69 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="44.24" y="-65.45" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(34.05 44.24 -65.45)">19</text><path d="M 0 0 L 60.31 -74.69 A 96 96 0 0 1 72.06 -63.42 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="54.66" y="-57.03" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(43.78 54.66 -57.03)">4</text><path d="M 0 0 L 72.06 -63.42 A 96 96 0 0 1 81.75 -50.33 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="63.52" y="-46.98" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(53.51 63.52 -46.98)">21</text><path d="M 0 0 L 81.75 -50.33 A 96 96 0 0 1 89.08 -35.79 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="70.54" y="-35.57" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(63.24 70.54 -35.57)">2</text><path d="M 0 0 L 89.08 -35.79 A 96 96 0 0 1 93.85 -20.23 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="75.54" y="-23.13" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(72.97 75.54 -23.13)">25</text><path d="M 0 0 L 93.85 -20.23 A 96 96 0 0 1 95.91 -4.07 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="78.36" y="-10.03" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(82.70 78.36 -10.03)">17</text><path d="M 0 0 L 95.91 -4.07 A 96 96 0 0 1 95.22 12.19 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="78.93" y="3.35" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(92.43 78.93 3.35)">34</text><path d="M 0 0 L 95.22 12.19 A 96 96 0 0 1 91.79 28.11 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="77.23" y="16.64" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(102.16 77.23 16.64)">6</text><path d="M 0 0 L 91.79 28.11 A 96 96 0 0 1 85.72 43.22 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="73.30" y="29.46" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(111.89 73.30 29.46)">27</text><path d="M 0 0 L 85.72 43.22 A 96 96 0 0 1 77.18 57.08 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="67.27" y="41.42" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(121.62 67.27 41.42)">13</text><path d="M 0 0 L 77.18 57.08 A 96 96 0 0 1 66.43 69.31 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="59.30" y="52.19" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(131.35 59.30 52.19)">36</text><path d="M 0 0 L 66.43 69.31 A 96 96 0 0 1 53.76 79.54 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="49.63" y="61.46" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(141.08 49.63 61.46)">11</text><path d="M 0 0 L 53.76 79.54 A 96 96 0 0 1 39.54 87.48 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="38.53" y="68.97" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(150.81 38.53 68.97)">30</text><path d="M 0 0 L 39.54 87.48 A 96 96 0 0 1 24.19 92.90 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="26.32" y="74.49" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(160.54 26.32 74.49)">8</text><path d="M 0 0 L 24.19 92.90 A 96 96 0 0 1 8.14 95.65 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="13.35" y="77.86" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(170.27 13.35 77.86)">23</text><path d="M 0 0 L 8.14 95.65 A 96 96 0 0 1 -8.14 95.65 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="0.00" y="79.00" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(180.00 0.00 79.00)">10</text><path d="M 0 0 L -8.14 95.65 A 96 96 0 0 1 -24.19 92.90 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-13.35" y="77.86" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(189.73 -13.35 77.86)">5</text><path d="M 0 0 L -24.19 92.90 A 96 96 0 0 1 -39.54 87.48 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-26.32" y="74.49" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(199.46 -26.32 74.49)">24</text><path d="M 0 0 L -39.54 87.48 A 96 96 0 0 1 -53.76 79.54 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-38.53" y="68.97" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(209.19 -38.53 68.97)">16</text><path d="M 0 0 L -53.76 79.54 A 96 96 0 0 1 -66.43 69.31 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-49.63" y="61.46" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(218.92 -49.63 61.46)">33</text><path d="M 0 0 L -66.43 69.31 A 96 96 0 0 1 -77.18 57.08 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-59.30" y="52.19" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(228.65 -59.30 52.19)">1</text><path d="M 0 0 L -77.18 57.08 A 96 96 0 0 1 -85.72 43.22 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-67.27" y="41.42" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(238.38 -67.27 41.42)">20</text><path d="M 0 0 L -85.72 43.22 A 96 96 0 0 1 -91.79 28.11 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-73.30" y="29.46" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(248.11 -73.30 29.46)">14</text><path d="M 0 0 L -91.79 28.11 A 96 96 0 0 1 -95.22 12.19 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-77.23" y="16.64" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(257.84 -77.23 16.64)">31</text><path d="M 0 0 L -95.22 12.19 A 96 96 0 0 1 -95.91 -4.07 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-78.93" y="3.35" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(267.57 -78.93 3.35)">9</text><path d="M 0 0 L -95.91 -4.07 A 96 96 0 0 1 -93.85 -20.23 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-78.36" y="-10.03" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(277.30 -78.36 -10.03)">22</text><path d="M 0 0 L -93.85 -20.23 A 96 96 0 0 1 -89.08 -35.79 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-75.54" y="-23.13" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(287.03 -75.54 -23.13)">18</text><path d="M 0 0 L -89.08 -35.79 A 96 96 0 0 1 -81.75 -50.33 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-70.54" y="-35.57" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(296.76 -70.54 -35.57)">29</text><path d="M 0 0 L -81.75 -50.33 A 96 96 0 0 1 -72.06 -63.42 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-63.52" y="-46.98" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(306.49 -63.52 -46.98)">7</text><path d="M 0 0 L -72.06 -63.42 A 96 96 0 0 1 -60.31 -74.69 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-54.66" y="-57.03" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(316.22 -54.66 -57.03)">28</text><path d="M 0 0 L -60.31 -74.69 A 96 96 0 0 1 -46.82 -83.81 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-44.24" y="-65.45" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(325.95 -44.24 -65.45)">12</text><path d="M 0 0 L -46.82 -83.81 A 96 96 0 0 1 -31.98 -90.52 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-32.54" y="-71.99" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(335.68 -32.54 -71.99)">35</text><path d="M 0 0 L -31.98 -90.52 A 96 96 0 0 1 -16.22 -94.62 Z" fill="#b01f38" stroke="#0a0812" stroke-width="0.6"></path><text x="-19.91" y="-76.45" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(345.41 -19.91 -76.45)">3</text><path d="M 0 0 L -16.22 -94.62 A 96 96 0 0 1 -0.00 -96.00 Z" fill="#171422" stroke="#0a0812" stroke-width="0.6"></path><text x="-6.70" y="-78.72" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="#fff" transform="rotate(355.14 -6.70 -78.72)">26</text><circle r="34" fill="#0d0a18" stroke="#3b2f5e" stroke-width="1"></circle></svg>
+      </div>
+      <div class="wheel-result" id="wheelResult">тАФ</div>
+    </div>
+
+    <div class="bet-control roulette-bet" id="rouletteBet">
+      <button class="bc-btn" data-act="dec" aria-label="╨г╨╝╨╡╨╜╤М╤И╨╕╤В╤М">тИТ</button>
+      <div class="bc-value"><input class="bc-input" data-bet-input="" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="50" aria-label="╨б╤Г╨╝╨╝╨░ ╤Б╤В╨░╨▓╨║╨╕ ╨▓ ╤В╤Г╨│╤А╨╕╨║╨░╤Е"><small>╨╜╨░ ╤Б╤В╨░╨▓╨║╤Г</small></div>
+      <button class="bc-btn" data-act="inc" aria-label="╨г╨▓╨╡╨╗╨╕╤З╨╕╤В╤М">+</button>
+      <button class="bc-btn bc-max" data-act="max">MAX</button>
+    </div>
+
+    <div class="chips" id="chips"><button class="chip" data-chip="10">10</button><button class="chip selected" data-chip="50">50</button><button class="chip" data-chip="100">100</button><button class="chip" data-chip="500">500</button><button class="chip" data-chip="1000">1╨Ъ</button></div>
+    <div class="bets-grid" id="betsGrid"><button class="bet-btn" data-bet="red"><span class="stake"></span>╨Ъ╨а╨Р╨б╨Э╨Ю╨Х</button><button class="bet-btn" data-bet="black"><span class="stake"></span>╨з╨Б╨а╨Э╨Ю╨Х</button><button class="bet-btn" data-bet="even"><span class="stake"></span>╨з╨Б╨в</button><button class="bet-btn" data-bet="odd"><span class="stake"></span>╨Э╨Х╨з╨Б╨в</button><button class="bet-btn" data-bet="low"><span class="stake"></span>1тАУ18</button><button class="bet-btn" data-bet="high"><span class="stake"></span>19тАУ36</button><button class="bet-btn" data-bet="zero"><span class="stake"></span>╨Ч╨Х╨а╨Ю ┬╖ 35:1</button></div>
+
+    <div class="bet-summary">
+      <span>╨Т╤Б╨╡╨│╨╛ ╨┐╨╛╤Б╤В╨░╨▓╨╗╨╡╨╜╨╛: <b id="rouletteTotal">0</b> ЁЯкЩ</span>
+      <button class="link-btn" id="clearBets">╨Ю╤З╨╕╤Б╤В╨╕╤В╤М</button>
+    </div>
+
+    <button class="primary-btn wide" id="spinRoulette">╨Ъ╨а╨г╨в╨Ш╨в╨м</button>
+  </main>
+
+  <!-- ================= ╨С╨Ы╨н╨Ъ╨Ф╨Ц╨Х╨Ъ ================= -->
+  <main id="screen-blackjack" class="screen">
+    <div class="game-head">
+      <h2>ЁЯГП ╨С╨╗╤Н╨║╨┤╨╢╨╡╨║</h2>
+      <p class="hint">6 ╨║╨╛╨╗╨╛╨┤ ┬╖ ╨┤╨╕╨╗╨╡╤А ╤Б╤В╨╛╨╕╤В ╨╜╨░ 17 ┬╖ ╨▒╨╗╤Н╨║╨┤╨╢╨╡╨║ 3:2 ┬╖ ╤Г╨┤╨▓╨╛╨╡╨╜╨╕╨╡ ╨╜╨░ ╨┐╨╡╤А╨▓╤Л╤Е ╨┤╨▓╤Г╤Е ╨║╨░╤А╤В╨░╤Е</p>
+    </div>
+
+    <div class="table">
+      <div class="hand-block">
+        <div class="hand-label">╨Ф╨╕╨╗╨╡╤А <span id="dealerScore" class="score"></span></div>
+        <div class="cards" id="dealerCards"></div>
+      </div>
+      <div class="table-center" id="bjStatus">╨б╨┤╨╡╨╗╨░╨╣ ╤Б╤В╨░╨▓╨║╤Г ╨╕ ╨╜╨░╨╢╨╝╨╕ ┬л╨а╨░╨╖╨┤╨░╤В╤М┬╗</div>
+      <div class="hand-block">
+        <div class="hand-label">╨в╤Л <span id="playerScore" class="score"></span></div>
+        <div class="cards" id="playerCards"></div>
+      </div>
+    </div>
+
+    <div class="action-row" id="bjBetRow">
+      <div class="bet-control" id="bjBet">
+        <button class="bc-btn" data-act="dec" aria-label="╨г╨╝╨╡╨╜╤М╤И╨╕╤В╤М">тИТ</button>
+        <div class="bc-value"><input class="bc-input" data-bet-input="" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="100" aria-label="╨б╤В╨░╨▓╨║╨░ ╨▓ ╤В╤Г╨│╤А╨╕╨║╨░╤Е"><small>╤В╤Г╨│╤А╨╕╨║╨╛╨▓</small></div>
+        <button class="bc-btn" data-act="inc" aria-label="╨г╨▓╨╡╨╗╨╕╤З╨╕╤В╤М">+</button>
+        <button class="bc-btn bc-max" data-act="max">MAX</button>
+      </div>
+      <button class="primary-btn" id="dealBtn">╨а╨Р╨Ч╨Ф╨Р╨в╨м</button>
+    </div>
+
+    <div class="action-row hidden" id="bjPlayRow">
+      <button class="primary-btn" id="hitBtn" disabled="">╨Х╨й╨Б</button>
+      <button class="secondary-btn" id="standBtn" disabled="">╨е╨Т╨Р╨в╨Ш╨в</button>
+      <button class="secondary-btn" id="doubleBtn" disabled="">╨г╨Ф╨Т╨Ю╨Ш╨в╨м</button>
+    </div>
+  </main>
+
+  <!-- ================= ╨Я╨Ю╨Ъ╨Х╨а ================= -->
+  <main id="screen-poker" class="screen">
+    <div class="game-head">
+      <h2>тЩая╕П ╨в╨╡╤Е╨░╤Б╤Б╨║╨╕╨╣ ╤Е╨╛╨╗╨┤╨╡╨╝</h2>
+      <p class="hint">╨е╨╡╨┤╨╖-╨░╨┐ ╨┐╤А╨╛╤В╨╕╨▓ ╨┤╨╕╨╗╨╡╤А╨░ ┬╖ ╨▒╨╗╨░╨╣╨╜╨┤╤Л ┬╖ ╤Д╨╗╨╛╨┐, ╤В╤С╤А╨╜, ╤А╨╕╨▓╨╡╤А ┬╖ ╨▒╨╡╨╖ ╨▓╨╡╤А╤Е╨╜╨╡╨│╨╛ ╨╗╨╕╨╝╨╕╤В╨░</p>
+    </div>
+
+    <div class="table poker-table">
+      <div class="hand-block">
+        <div class="hand-label">╨Ф╨╕╨╗╨╡╤А <span id="pokerDealerHand" class="score"></span></div>
+        <div class="cards" id="pokerDealerCards"></div>
+      </div>
+
+      <div class="poker-pot-row">
+        <span>╨С╨Р╨Э╨Ъ</span><b id="pokerPot">0 ЁЯкЩ</b>
+      </div>
+
+      <div class="hand-label poker-community-label">╨Ю╨С╨й╨Ш╨Х ╨Ъ╨Р╨а╨в╨л</div>
+      <div class="cards poker-community" id="pokerCommunity"></div>
+
+      <div class="table-center" id="pokerStatus">╨Т╤Л╨▒╨╡╤А╨╕ ╨▒╨╛╨╗╤М╤И╨╛╨╣ ╨▒╨╗╨░╨╣╨╜╨┤ ╨╕ ╨╜╨░╨╢╨╝╨╕ ┬л╨а╨░╨╖╨┤╨░╤В╤М┬╗</div>
+
+      <div class="poker-stacks">
+        <span>╨в╨▓╨╛╨╣ ╨▒╨░╨╗╨░╨╜╤Б: <b id="pokerMyStack">10&nbsp;000</b> ЁЯкЩ</span>
+        <span>╨в╨▓╨╛╤П ╤Б╤В╨░╨▓╨║╨░: <b id="pokerMyBet">0</b> ЁЯкЩ</span>
+        <span>╨б╤В╨░╨▓╨║╨░ ╨┤╨╕╨╗╨╡╤А╨░: <b id="pokerDealerBet">0</b> ЁЯкЩ</span>
+      </div>
+
+      <div class="hand-block">
+        <div class="hand-label">╨в╤Л <span id="pokerPlayerHand" class="score"></span></div>
+        <div class="cards poker-hand" id="pokerPlayerCards"></div>
+      </div>
+    </div>
+
+    <div class="action-row" id="pokerBetRow">
+      <div class="bet-control" id="pokerBet">
+        <button class="bc-btn" data-act="dec" aria-label="╨г╨╝╨╡╨╜╤М╤И╨╕╤В╤М">тИТ</button>
+        <div class="bc-value"><input class="bc-input" data-bet-input="" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="100" aria-label="╨С╨╛╨╗╤М╤И╨╛╨╣ ╨▒╨╗╨░╨╣╨╜╨┤ ╨▓ ╤В╤Г╨│╤А╨╕╨║╨░╤Е"><small>╨▒╨╛╨╗╤М╤И╨╛╨╣ ╨▒╨╗╨░╨╣╨╜╨┤</small></div>
+        <button class="bc-btn" data-act="inc" aria-label="╨г╨▓╨╡╨╗╨╕╤З╨╕╤В╤М">+</button>
+        <button class="bc-btn bc-max" data-act="max">MAX</button>
+      </div>
+      <button class="primary-btn" id="pokerDealBtn">╨а╨Р╨Ч╨Ф╨Р╨в╨м</button>
+    </div>
+
+    <div class="poker-play hidden" id="pokerPlayRow">
+      <div class="poker-actions">
+        <button class="primary-btn" id="pokerCallBtn" disabled="">╨з╨Х╨Ъ</button>
+        <button class="secondary-btn" id="pokerFoldBtn" disabled="">╨д╨Ю╨Ы╨Ф</button>
+        <button class="ghost-btn" id="pokerAllInBtn" disabled="">╨Ю╨Ы╨Ы-╨Ш╨Э</button>
+      </div>
+      <div class="poker-raise-row">
+        <input id="pokerRaiseInput" class="poker-raise-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="200" aria-label="╨а╨╡╨╣╨╖ ╨┤╨╛" disabled="">
+        <button class="secondary-btn" id="pokerRaiseBtn" disabled="">╨а╨Х╨Щ╨Ч</button>
+      </div>
+      <p class="hint poker-raise-hint">╨б╤Г╨╝╨╝╨░ ╨▓ ╨┐╨╛╨╗╨╡ тАФ ╨┤╨╛ ╨║╨░╨║╨╛╨╣ ╤Б╤В╨░╨▓╨║╨╕ ╨▓ ╤Н╤В╨╛╨╝ ╨║╤А╤Г╨│╨╡ ╤В╤Л ╨┐╨╛╨▓╤Л╤И╨░╨╡╤И╤М.</p>
+    </div>
+
+    <div class="action-row">
+      <button class="ghost-btn" id="pokerHelpBtn">ЁЯУЦ ╨Ъ╨░╨║ ╨╕╨│╤А╨░╤В╤М</button>
+      <button class="ghost-btn hidden" id="pokerAgainBtn">╨Ш╨│╤А╨░╤В╤М ╨╡╤Й╤С</button>
+    </div>
+
+    <p class="hint poker-tip" id="pokerTip">╨в╨╡╨▒╤П ╨╢╨┤╤Г╤В ╨▒╨╗╨░╨╣╨╜╨┤╤Л, ╤З╨╡╤В╤Л╤А╨╡ ╨║╤А╤Г╨│╨░ ╤В╨╛╤А╨│╨╛╨▓╨╗╨╕ ╨╕ ╨┐╤П╤В╤М ╨╛╨▒╤Й╨╕╤Е ╨║╨░╤А╤В. ╨Т╨╡╤А╤Е╨╜╨╡╨│╨╛ ╨╗╨╕╨╝╨╕╤В╨░ ╤Б╤В╨░╨▓╨║╨╕ ╨╜╨╡╤В.</p>
+
+    <div class="poker-help hidden" id="pokerHelp">
+      <div class="poker-help-card">
+        <div class="poker-help-head">
+          <b>ЁЯУЦ ╨Ъ╨░╨║ ╨╕╨│╤А╨░╤В╤М ╨▓ ╤В╨╡╤Е╨░╤Б╤Б╨║╨╕╨╣ ╤Е╨╛╨╗╨┤╨╡╨╝</b>
+          <button class="icon-btn" id="pokerHelpClose" aria-label="╨Ч╨░╨║╤А╤Л╤В╤М">тЬХ</button>
+        </div>
+        <p><b>1. ╨С╨╗╨░╨╣╨╜╨┤╤Л.</b> ╨в╤Л ╤Б╤В╨░╨▓╨╕╤И╤М ╨▒╨╛╨╗╤М╤И╨╛╨╣ ╨▒╨╗╨░╨╣╨╜╨┤ тАФ ╤Б╨▓╨╛╤О ╤Б╤В╨░╨▓╨║╤Г. ╨Ф╨╕╨╗╨╡╤А ╤Б╤В╨░╨▓╨╕╤В ╨╝╨░╨╗╤Л╨╣ ╨▒╨╗╨░╨╣╨╜╨┤, ╨┐╨╛╨╗╨╛╨▓╨╕╨╜╤Г. ╨н╤В╨╕ ╤В╤Г╨│╤А╨╕╨║╨╕ ╤Б╤А╨░╨╖╤Г ╤Г╤Е╨╛╨┤╤П╤В ╨▓ ╨▒╨░╨╜╨║.</p>
+        <p><b>2. ╨а╨░╨╖╨┤╨░╤З╨░.</b> ╨г ╤В╨╡╨▒╤П ╨╕ ╤Г ╨┤╨╕╨╗╨╡╤А╨░ ╨┐╨╛ 2 ╨╖╨░╨║╤А╤Л╤В╤Л╨╡ ╨║╨░╤А╤В╤Л. ╨Ч╨░╤В╨╡╨╝ ╨╜╨░ ╤Б╤В╨╛╨╗ ╨▓╤Л╨║╨╗╨░╨┤╤Л╨▓╨░╤О╤В╤Б╤П 5 ╨╛╨▒╤Й╨╕╤Е ╨║╨░╤А╤В: ╤Д╨╗╨╛╨┐ (3), ╤В╤С╤А╨╜ (1), ╤А╨╕╨▓╨╡╤А (1).</p>
+        <p><b>3. ╨в╨╛╤А╨│╨╛╨▓╨╗╤П.</b> ╨Я╨╡╤А╨╡╨┤ ╨║╨░╨╢╨┤╨╛╨╣ ╤Г╨╗╨╕╤Ж╨╡╨╣ тАФ ╨║╤А╤Г╨│ ╤Б╤В╨░╨▓╨╛╨║: ╤З╨╡╨║, ╨║╨╛╨╗╨╗, ╤А╨╡╨╣╨╖ ╨╕╨╗╨╕ ╤Д╨╛╨╗╨┤. ╨Т╨╡╤А╤Е╨╜╨╡╨│╨╛ ╨╗╨╕╨╝╨╕╤В╨░ ╤А╨╡╨╣╨╖╨░ ╨╜╨╡╤В: ╨╝╨╛╨╢╨╜╨╛ ╨┐╨╛╨▓╤Л╤И╨░╤В╤М ╨┤╨╛ ╨▓╤Б╨╡╨│╨╛ ╨▒╨░╨╗╨░╨╜╤Б╨░.</p>
+        <p><b>4. ╨Ъ╨╛╨╝╨▒╨╕╨╜╨░╤Ж╨╕╤П.</b> ╨б╨╛╨▒╨╡╤А╨╕ ╨╗╤Г╤З╤И╤Г╤О ╨┐╤П╤В╤С╤А╨║╤Г ╨╕╨╖ 7 ╨║╨░╤А╤В: 2 ╤Б╨▓╨╛╨╕╤Е + 5 ╨╛╨▒╤Й╨╕╤Е. ╨Я╨╛╨▒╨╡╨╢╨┤╨░╨╡╤В ╤Б╤В╨░╤А╤И╨░╤П ╨║╨╛╨╝╨▒╨╕╨╜╨░╤Ж╨╕╤П; ╨┐╤А╨╕ ╤А╨░╨▓╨╡╨╜╤Б╤В╨▓╨╡ ╨▒╨░╨╜╨║ ╨┤╨╡╨╗╨╕╤В╤Б╤П.</p>
+        <p><b>5. ╨Ф╨╕╨╗╨╡╤А</b> ╨╕╨│╤А╨░╨╡╤В ╨┐╨╛ ╨┐╤А╨╛╤Б╤В╨╛╨╣ ╤Б╤В╤А╨░╤В╨╡╨│╨╕╨╕, ╨╕╨╜╨╛╨│╨┤╨░ ╨▒╨╗╨╡╤Д╤Г╨╡╤В ╨╕ ╨╕╨╜╨╛╨│╨┤╨░ ╤Б╨▒╤А╨░╤Б╤Л╨▓╨░╨╡╤В. ╨Т╤Б╨╡ ╤Б╤В╨░╨▓╨║╨╕ тАФ ╤В╨╛╨╗╤М╨║╨╛ ╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╡ ╤В╤Г╨│╤А╨╕╨║╨╕.</p>
+        <div class="poker-hands">
+          <span>╨б╤В╤А╨╕╤В-╤Д╨╗╨╡╤И</span><span>╨Ъ╨░╤А╨╡</span><span>╨д╤Г╨╗╨╗-╤Е╨░╤Г╤Б</span><span>╨д╨╗╨╡╤И</span><span>╨б╤В╤А╨╕╤В</span><span>╨б╨╡╤В</span><span>╨Ф╨▓╨╡ ╨┐╨░╤А╤Л</span><span>╨Я╨░╤А╨░</span><span>╨б╤В╨░╤А╤И╨░╤П ╨║╨░╤А╤В╨░</span>
+        </div>
+        <p class="hint">╨в╤Г╨╖ ╨╝╨╛╨╢╨╡╤В ╨▒╤Л╤В╤М ╤Б╤В╨░╤А╤И╨╕╨╝ (A-K-Q-J-10) ╨╕╨╗╨╕ ╨╝╨╗╨░╨┤╤И╨╕╨╝ (A-2-3-4-5) ╨▓ ╤Б╤В╤А╨╕╤В╨╡. ╨Ь╨░╤Б╤В╨╕ ╤Б╨░╨╝╨╕ ╨┐╨╛ ╤Б╨╡╨▒╨╡ ╨╜╨╡ ╤Б╤А╨░╨▓╨╜╨╕╨▓╨░╤О╤В╤Б╤П тАФ ╤В╨╛╨╗╤М╨║╨╛ ╨║╨╛╨╝╨▒╨╕╨╜╨░╤Ж╨╕╤П ╨╕ ╤Б╤В╨░╤А╤И╨╕╨╜╤Б╤В╨▓╨╛ ╨║╨░╤А╤В.</p>
+        <button class="primary-btn" id="pokerHelpOk">╨Я╨Ю╨Э╨п╨в╨Э╨Ю</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= ╨С╨Р╨Э╨Ъ ================= -->
+  <main id="screen-bank" class="screen">
+    <div class="game-head">
+      <h2>ЁЯПж ╨С╨░╨╜╨║</h2>
+      <p class="hint">╨б╨╗╨╛╨╢╨╕ ╤В╤Г╨│╤А╨╕╨║╨╕ ╨▓ ╨▒╨░╨╜╨║ тАФ ╤В╨░╨╝ ╨╛╨╜╨╕ ╨▓ ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╨╕ ╨╕ ╨╜╨╡ ╤Г╤З╨░╤Б╤В╨▓╤Г╤О╤В ╨▓ ╤Б╤В╨░╨▓╨║╨░╤Е.</p>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-row"><span>╨Т ╨▒╨░╨╜╨║╨╡</span><b id="bankBalance">0 ЁЯкЩ</b></div>
+      <div class="bank-row"><span>╨Э╨░ ╤А╤Г╨║╨░╤Е</span><b id="bankWallet">10&nbsp;000 ЁЯкЩ</b></div>
+    </div>
+
+    <label class="bank-label" for="bankAmount">╨б╤Г╨╝╨╝╨░</label>
+    <input id="bankAmount" class="bank-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0" aria-label="╨б╤Г╨╝╨╝╨░ ╨┤╨╗╤П ╨▒╨░╨╜╨║╨░">
+
+    <div class="bank-actions">
+      <button class="primary-btn" id="bankDeposit">╨Я╨Ю╨Ы╨Ю╨Ц╨Ш╨в╨м</button>
+      <button class="secondary-btn" id="bankWithdraw">╨б╨Э╨п╨в╨м</button>
+    </div>
+    <div class="bank-actions">
+      <button class="ghost-btn" id="bankAllIn">╨Т╤Б╤С ╨▓ ╨▒╨░╨╜╨║</button>
+      <button class="ghost-btn" id="bankAllOut">╨Ч╨░╨▒╤А╨░╤В╤М ╨▓╤Б╤С</button>
+    </div>
+
+    <p class="hint bank-status" id="bankStatus">╨в╤Г╨│╤А╨╕╨║╨╕ ╨▓ ╨▒╨░╨╜╨║╨╡ ╤Б╨╛╤Е╤А╨░╨╜╤П╤О╤В╤Б╤П ╨╕ ╨╜╨╡ ╤В╤А╨░╤В╤П╤В╤Б╤П ╨╜╨░ ╤Б╤В╨░╨▓╨║╨╕.</p>
+  </main>
+
+  <!-- ================= ╨Я╨а╨Ю╨Ь╨Ю╨Ъ╨Ю╨Ф╨л ================= -->
+  <main id="screen-promo" class="screen">
+    <div class="game-head">
+      <h2>ЁЯОЯя╕П ╨Я╤А╨╛╨╝╨╛╨║╨╛╨┤╤Л</h2>
+      <p class="hint">╨Ъ╨░╨╢╨┤╤Л╨╣ ╨║╨╛╨┤ ╨┤╨░╤С╤В 30 000 000 ╤В╤Г╨│╤А╨╕╨║╨╛╨▓. ╨Ю╨┤╨╕╨╜ ╨║╨╛╨┤ тАФ ╨╛╨┤╨╜╨░ ╨░╨║╤В╨╕╨▓╨░╤Ж╨╕╤П ╨╜╨░ ╨▓╤Б╨╡╤Е.</p>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-row"><span>╨в╤Л ╨░╨║╤В╨╕╨▓╨╕╤А╨╛╨▓╨░╨╗</span><b id="promoUsed">0 / 60</b></div>
+      <div class="bank-row"><span>╨Р╨║╤В╨╕╨▓╨╕╤А╨╛╨▓╨░╨╜╨╛ ╨▓╤Б╨╡╨│╨╛</span><b id="promoGlobal">тАФ</b></div>
+      <div class="bank-row"><span>╨Я╨╛╨╗╤Г╤З╨╡╨╜╨╛</span><b id="promoTotal">0 ЁЯкЩ</b></div>
+    </div>
+
+    <div class="promo-form">
+      <input id="promoInput" class="promo-input" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LOSE-30M-XXXXX" aria-label="╨Я╤А╨╛╨╝╨╛╨║╨╛╨┤">
+      <button class="primary-btn" id="promoBtn">╨Р╨Ъ╨в╨Ш╨Т╨Ш╨а╨Ю╨Т╨Р╨в╨м</button>
+    </div>
+    <p class="hint promo-status" id="promoStatus">╨Т╨▓╨╡╨┤╨╕ ╨┐╤А╨╛╨╝╨╛╨║╨╛╨┤ ╨╕ ╨╜╨░╨╢╨╝╨╕ ┬л╨Р╨║╤В╨╕╨▓╨╕╤А╨╛╨▓╨░╤В╤М┬╗.</p>
+  </main>
+
+  <!-- ================= ╨а╨Р╨Э╨Э╨Х╨а 3D ================= -->
+  <main id="screen-runner" class="screen screen-runner3d active" style="position: fixed !important; inset: 0px !important; display: block !important; width: 100vw !important; height: 487px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; border-radius: 0px !important; animation: auto ease 0s 1 normal none running none !important; transform: none !important; z-index: 2147483646 !important; overflow: hidden !important;">
+    <iframe id="runner3dFrame" src="runner3d.html?v=20261215a" title="╨Я╨╛╨▒╨╡╨│ ╨┐╨╛ ╨║╤А╤Л╤И╨░╨╝ тАФ 3D" allow="fullscreen" style="position: fixed !important; inset: 0px !important; display: block !important; width: 100vw !important; height: 487px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; border-radius: 0px !important; box-shadow: none !important; background: rgb(7, 6, 20) !important; z-index: 2147483647 !important;"></iframe>
+    <p class="hint runner-note" style="display: none !important;">
+      ╨Ь╨╛╨╜╨╡╤В╤Л ╨░╨▓╤В╨╛╨╝╨░╤В╨╕╤З╨╡╤Б╨║╨╕ ╨┐╨╡╤А╨╡╨▓╨╛╨┤╤П╤В╤Б╤П ╨╜╨░ ╨▒╨░╨╗╨░╨╜╤Б. ╨б╨▓╨░╨╣╨┐╤Л: ╨▓╨╗╨╡╨▓╨╛/╨▓╨┐╤А╨░╨▓╨╛ тАФ ╨┐╨╛╨╗╨╛╤Б╨░, ╨▓╨▓╨╡╤А╤Е тАФ ╨┐╤А╤Л╨╢╨╛╨║, ╨▓╨╜╨╕╨╖ тАФ ╨┐╨╛╨┤╨║╨░╤В.
+    </p>
+  </main>
+
+  <!-- ================= ╨Р╨Ф╨Ь╨Ш╨Э-╨Я╨Р╨Э╨Х╨Ы╨м ================= -->
+  <main id="screen-admin" class="screen">
+    <div class="game-head">
+      <h2>ЁЯЫбя╕П ╨Р╨┤╨╝╨╕╨╜-╨┐╨░╨╜╨╡╨╗╤М</h2>
+      <p class="hint">╨г╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╨╡ ╨▒╨░╨╜╨░╨╝╨╕ ╨╕╨│╤А╨╛╨║╨╛╨▓. ╨Ф╨╛╤Б╤В╤Г╨┐ тАФ ╤В╨╛╨╗╤М╨║╨╛ ╨┤╨╗╤П @gusisurkovuch.</p>
+    </div>
+
+    <div id="adminAccess" class="admin-access">
+      <div class="admin-access-card">
+        <b>ЁЯФТ ╨Э╨╡╤В ╨┤╨╛╤Б╤В╤Г╨┐╨░</b>
+        <p>╨н╤В╨░ ╨┐╨░╨╜╨╡╨╗╤М ╨╛╤В╨║╤А╤Л╨▓╨░╨╡╤В╤Б╤П ╤В╨╛╨╗╤М╨║╨╛ ╨╕╨╖ Telegram ╨┐╨╛╨┤ ╨░╨║╨║╨░╤Г╨╜╤В╨╛╨╝ <b>@gusisurkovuch</b>.</p>
+        <button class="secondary-btn" id="adminRetryAccess" type="button">тЖ╗ ╨Я╤А╨╛╨▓╨╡╤А╨╕╤В╤М ╨┤╨╛╤Б╤В╤Г╨┐</button>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="bank-card">
+        <div class="bank-row"><span>╨в╨▓╨╛╨╣ ╨░╨║╨║╨░╤Г╨╜╤В</span><b id="adminAccount">╨╗╨╛╨║╨░╨╗╤М╨╜╤Л╨╣ ╨┐╤А╨╛╤Д╨╕╨╗╤М</b></div>
+        <div class="bank-row"><span>╨Ю╨▒╨╗╨░╨║╨╛</span><b id="adminCloudState" style="color: var(--green);">╨╛╨╜╨╗╨░╨╣╨╜</b></div>
+      </div>
+
+      <label class="bank-label" for="adminTarget">@USERNAME ╨Ш╨Ы╨Ш TELEGRAM ID</label>
+      <input id="adminTarget" class="bank-input" type="text" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username ╨╕╨╗╨╕ 123456789" aria-label="╨Ъ╨╛╨│╨╛ ╨╖╨░╨▒╨░╨╜╨╕╤В╤М">
+
+      <label class="bank-label" for="adminReason">╨Я╨а╨Ш╨з╨Ш╨Э╨Р (╨Э╨Х╨Ю╨С╨п╨Ч╨Р╨в╨Х╨Ы╨м╨Э╨Ю)</label>
+      <input id="adminReason" class="bank-input" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="╨Э╨░╨┐╤А╨╕╨╝╨╡╤А: ╨╛╤Б╨║╨╛╤А╨▒╨╗╨╡╨╜╨╕╤П ╨▓ ╤З╨░╤В╨╡" aria-label="╨Я╤А╨╕╤З╨╕╨╜╨░ ╨▒╨░╨╜╨░">
+
+      <div class="bank-actions">
+        <button class="primary-btn" id="adminBan">╨Ч╨Р╨С╨Р╨Э╨Ш╨в╨м</button>
+        <button class="secondary-btn" id="adminUnban">╨а╨Р╨Ч╨С╨Р╨Э╨Ш╨в╨м</button>
+      </div>
+
+      <div class="admin-list-head">
+        <span>╨Ч╨Р╨С╨Р╨Э╨Х╨Э╨Э╨л╨Х</span>
+        <button class="link-btn" id="adminRefresh">тЖ╗ ╨Ю╨▒╨╜╨╛╨▓╨╕╤В╤М</button>
+      </div>
+      <div class="admin-list" id="adminBanList"></div>
+      <p class="hint admin-status" id="adminStatus">╨Т╨▓╨╡╨┤╨╕ @username ╨╕╨╗╨╕ Telegram ID ╨╕ ╨╜╨░╨╢╨╝╨╕ ┬л╨Ч╨░╨▒╨░╨╜╨╕╤В╤М┬╗.</p>
+
+      <div class="admin-list-head">
+        <span>╨Ш╨У╨а╨Ю╨Ъ╨Ш ┬╖ ID ╨Ш ╨б╨в╨Р╨в╨Ш╨б╨в╨Ш╨Ъ╨Р</span>
+        <button class="link-btn" id="adminPlayersRefresh">тЖ╗ ╨Ю╨▒╨╜╨╛╨▓╨╕╤В╤М</button>
+      </div>
+      <p class="hint admin-privacy-note">╨Т ╨╛╨▒╨╗╨░╨║╨╡ ID, @username ╨╕ ╨┐╤А╨╕╤З╨╕╨╜╤Л ╨▒╨░╨╜╨╛╨▓ ╤Е╤А╨░╨╜╤П╤В╤Б╤П ╨┐╤Б╨╡╨▓╨┤╨╛╨╜╨╕╨╝╨╜╨╛: ╨║╨╗╤О╤З╨╕ тАФ ╤Е╨╡╤И╨╕, ╤Б╨╗╤Г╨╢╨╡╨▒╨╜╤Л╨╡ ╨┐╨╛╨╗╤П ╨╛╨▒╤Д╤Г╤Б╤Ж╨╕╤А╨╛╨▓╨░╨╜╤Л. ╨Ю╤В╨║╤А╤Л╤В╤Л╨╡ ╨┤╨░╨╜╨╜╤Л╨╡ ╨▓╨╕╨┤╨╕╤В ╤В╨╛╨╗╤М╨║╨╛ ╨░╨┤╨╝╨╕╨╜ ╨▓ ╤Н╤В╨╛╨╣ ╨┐╨░╨╜╨╡╨╗╨╕.</p>
+      <div class="admin-list admin-players" id="adminPlayerList"></div>
+      <p class="hint admin-status" id="adminPlayersStatus">╨б╨┐╨╕╤Б╨╛╨║ ╨╕╨│╤А╨╛╨║╨╛╨▓ ╨╖╨░╨│╤А╤Г╨╢╨░╨╡╤В╤Б╤П ╨╕╨╖ ╨╛╨▒╨╗╨░╨║╨░.</p>
+    </div>
+  </main>
+
+  <!-- ================= ╨Ъ╨Ш╨С╨Х╨а╨б╨Я╨Ю╨а╨в ================= -->
+  <main id="screen-esports" class="screen">
+    <div class="game-head">
+      <h2>ЁЯОо ╨Ъ╨╕╨▒╨╡╤А╤Б╨┐╨╛╤А╤В</h2>
+      <p class="hint">╨Р╨║╤В╤Г╨░╨╗╤М╨╜╤Л╨╡ ╨╝╨░╤В╤З╨╕ Dota 2 ╨╕ CS2 ┬╖ ╤Б╤В╨░╨▓╨║╨╕ ╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╝╨╕ ╤В╤Г╨│╤А╨╕╨║╨░╨╝╨╕ ┬╖ ╤В╤А╨░╨╜╤Б╨╗╤П╤Ж╨╕╨╕</p>
+    </div>
+
+    <div class="es-tabs" id="esTabs" role="tablist" aria-label="╨Ш╨│╤А╤Л ╨║╨╕╨▒╨╡╤А╤Б╨┐╨╛╤А╤В╨░">
+      <button class="es-tab active" data-es="dota2" role="tab" aria-selected="true">
+        <b>ЁЯЫбя╕П</b><span>Dota 2</span>
+      </button>
+      <button class="es-tab" data-es="cs2" role="tab" aria-selected="false">
+        <b>ЁЯФл</b><span>CS2</span>
+      </button>
+    </div>
+
+    <div class="es-bar">
+      <span class="es-sync" id="esSync"><i></i><span>╨╖╨░╨│╤А╤Г╨╖╨║╨░тАж</span></span>
+      <button class="link-btn" id="esRefresh">тЖ╗ ╨Ю╨▒╨╜╨╛╨▓╨╕╤В╤М</button>
+    </div>
+
+    <div class="es-list" id="esList"></div>
+    <div class="es-empty hidden" id="esEmpty">
+      ╨б╨╡╨│╨╛╨┤╨╜╤П ╨╝╨░╤В╤З╨╡╨╣ ╨╜╨╡ ╨╜╨░╤И╨╗╨╛╤Б╤М.<br><small>╨Ч╨░╨│╨╗╤П╨╜╨╕ ╨┐╨╛╨╖╨╢╨╡ ╨╕╨╗╨╕ ╨╛╨▒╨╜╨╛╨▓╨╕ ╤Б╨┐╨╕╤Б╨╛╨║.</small>
+    </div>
+
+    <div class="es-my-head">
+      <span>╨Ь╨Ю╨Ш ╨б╨в╨Р╨Т╨Ъ╨Ш</span>
+      <button class="link-btn" id="esSettleBtn">╨Я╤А╨╛╨▓╨╡╤А╨╕╤В╤М ╤А╨╡╨╖╤Г╨╗╤М╤В╨░╤В╤Л</button>
+    </div>
+    <div class="es-bets" id="esBetList"><p class="es-no-bets">╨Я╨╛╨║╨░ ╨╜╨╡╤В ╤Б╤В╨░╨▓╨╛╨║. ╨Т╤Л╨▒╨╡╤А╨╕ ╨╝╨░╤В╤З ╨╕ ╨║╨╛╨╝╨░╨╜╨┤╤Г тАФ ╤Б╤В╨░╨▓╨║╨░ ╨┐╨╛╤П╨▓╨╕╤В╤Б╤П ╨╖╨┤╨╡╤Б╤М.</p></div>
+
+    <p class="es-note es-source">
+      ╨Ь╨░╤В╤З╨╕ ╨╕ ╨║╨╛╤Н╤Д╤Д╨╕╤Ж╨╕╨╡╨╜╤В╤Л тАФ ╨┐╤Г╨▒╨╗╨╕╤З╨╜╤Л╨╣ API bo3.gg. ╨в╤А╨░╨╜╤Б╨╗╤П╤Ж╨╕╨╕ ╨╛╤В╨║╤А╤Л╨▓╨░╤О╤В╤Б╤П ╤Б Twitch/YouTube.
+      ╨б╤В╨░╨▓╨║╨╕ ╨┐╤А╨╕╨╜╨╕╨╝╨░╤О╤В╤Б╤П ╤В╨╛╨╗╤М╨║╨╛ ╨╜╨░ ╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╡ ╤В╤Г╨│╤А╨╕╨║╨╕. ╨в╤Г╨│╤А╨╕╨║╨╕ ╨╜╨╡ ╨╕╨╝╨╡╤О╤В ╨┤╨╡╨╜╨╡╨╢╨╜╨╛╨╣
+      ╤Ж╨╡╨╜╨╜╨╛╤Б╤В╨╕, ╨╜╨╡ ╨╛╨▒╨╝╨╡╨╜╨╕╨▓╨░╤О╤В╤Б╤П ╨╜╨░ ╨┤╨╡╨╜╤М╨│╨╕ ╨╕ ╨╜╨╡ ╤П╨▓╨╗╤П╤О╤В╤Б╤П ╨┐╤А╨╕╨╖╨╛╨╝.
+    </p>
+  </main>
+
+  <footer class="footer" style="display: none !important;">
+    LoseLine ┬╖ ╨╕╨│╤А╤Л ╨╜╨░ ╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╡ ╤В╤Г╨│╤А╨╕╨║╨╕ ┬╖ 18+ ┬╖ v4FULL16
+    <br>
+    <button class="link-btn footer-link" id="legalFooterBtn">╨г╤Б╨╗╨╛╨▓╨╕╤П ╨╕ ╨║╨╛╨╜╤Д╨╕╨┤╨╡╨╜╤Ж╨╕╨░╨╗╤М╨╜╨╛╤Б╤В╤М</button>
+  </footer>
+</div>
+
+<!-- ╨б╤В╨░╨▓╨║╨░ ╨╜╨░ ╨║╨╕╨▒╨╡╤А╤Б╨┐╨╛╤А╤В -->
+<div class="es-modal hidden" id="esBetModal" aria-hidden="true">
+  <div class="es-modal-backdrop" data-es-close="bet"></div>
+  <div class="es-sheet" role="dialog" aria-modal="true" aria-labelledby="esSheetTitle">
+    <div class="es-sheet-grab"></div>
+    <div class="es-sheet-head">
+      <div>
+        <b id="esSheetTitle">╨б╤В╨░╨▓╨║╨░</b>
+        <small id="esSheetSub"></small>
+      </div>
+      <button class="icon-btn es-close" data-es-close="bet" aria-label="╨Ч╨░╨║╤А╤Л╤В╤М">тЬХ</button>
+    </div>
+    <div class="es-picks" id="esPicks"></div>
+    <div class="es-stake-box">
+      <input id="esStakeInput" class="es-stake-input" type="number" inputmode="numeric" min="10" step="10" value="100" aria-label="╨б╤Г╨╝╨╝╨░ ╤Б╤В╨░╨▓╨║╨╕">
+      <button class="secondary-btn es-max" id="esStakeMax">MAX</button>
+    </div>
+    <div class="es-stake-chips" id="esStakeChips"><button class="es-stake-chip" data-stake="100">100</button><button class="es-stake-chip" data-stake="500">500</button><button class="es-stake-chip" data-stake="1000">1&nbsp;000</button><button class="es-stake-chip" data-stake="5000">5&nbsp;000</button><button class="es-stake-chip" data-stake="10000">10&nbsp;000</button></div>
+    <button class="primary-btn wide" id="esPlaceBet">╨Я╨Ю╨б╨в╨Р╨Т╨Ш╨в╨м</button>
+    <p class="es-note">╨б╤В╨░╨▓╨║╨░ ╤Б╨┐╨╕╤Б╤Л╨▓╨░╨╡╤В╤Б╤П ╤Б╤А╨░╨╖╤Г. ╨Т╤Л╨╕╨│╤А╤Л╤И тАФ ╤Б╤Г╨╝╨╝╨░ ├Ч ╨║╨╛╤Н╤Д╤Д╨╕╤Ж╨╕╨╡╨╜╤В.
+      ╨Х╤Б╨╗╨╕ ╨╝╨░╤В╤З ╨╛╤В╨╝╨╡╨╜╤С╨╜, ╤Б╤В╨░╨▓╨║╨░ ╨▓╨╡╤А╨╜╤С╤В╤Б╤П ╨╜╨░ ╨▒╨░╨╗╨░╨╜╤Б.</p>
+  </div>
+</div>
+
+<!-- ╨в╤А╨░╨╜╤Б╨╗╤П╤Ж╨╕╤П ╨╝╨░╤В╤З╨░ -->
+<div class="es-modal hidden" id="esPlayerModal" aria-hidden="true">
+  <div class="es-modal-backdrop" data-es-close="player"></div>
+  <div class="es-player-card" role="dialog" aria-modal="true" aria-labelledby="esPlayerTitle">
+    <div class="es-player-head">
+      <div>
+        <b id="esPlayerTitle">╨в╤А╨░╨╜╤Б╨╗╤П╤Ж╨╕╤П</b>
+        <small id="esPlayerSub"></small>
+      </div>
+      <button class="icon-btn es-close" data-es-close="player" aria-label="╨Ч╨░╨║╤А╤Л╤В╤М">тЬХ</button>
+    </div>
+    <div class="es-player-frame" id="esPlayerFrame"></div>
+    <div class="es-player-links" id="esPlayerLinks"></div>
+  </div>
+</div>
+
+<div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+<div class="bigwin" id="bigwin" aria-hidden="true">
+  <div class="bigwin-title" id="bigwinTitle">BIG WIN</div>
+  <div class="bigwin-amount" id="bigwinAmount"></div>
+</div>
+<div class="toast" id="toast">╨г╤Б╨╗╨╛╨▓╨╕╤П ╨┐╤А╨╕╨╜╤П╤В╤Л. ╨Ш╨│╤А╨░╨╡╨╝!</div>
+
+<div class="ban-overlay hidden" id="banOverlay" role="alertdialog" aria-modal="true" aria-labelledby="banTitle">
+  <div class="ban-card">
+    <div class="ban-emoji">ЁЯЪл</div>
+    <h2 id="banTitle">╨Ф╨╛╤Б╤В╤Г╨┐ ╨╖╨░╨▒╨╗╨╛╨║╨╕╤А╨╛╨▓╨░╨╜</h2>
+    <p class="ban-target" id="banTarget"></p>
+    <p class="ban-reason" id="banReason">╨Я╤А╨╕╤З╨╕╨╜╨░: тАФ</p>
+    <p class="ban-note">╨Х╤Б╨╗╨╕ ╤Б╤З╨╕╤В╨░╨╡╤И╤М ╨▒╨╗╨╛╨║╨╕╤А╨╛╨▓╨║╤Г ╨╛╤И╨╕╨▒╨║╨╛╨╣ тАФ ╨╜╨░╨┐╨╕╤И╨╕ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А╤Г @gusisurkovuch.</p>
+  </div>
+</div>
+
+<div class="legal-overlay hidden" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legal-card">
+    <div class="legal-head">
+      <b id="legalTitle">ЁЯУД ╨Я╨╛╨╗╨╕╤В╨╕╨║╨░ ╨║╨╛╨╜╤Д╨╕╨┤╨╡╨╜╤Ж╨╕╨░╨╗╤М╨╜╨╛╤Б╤В╨╕ ╨╕ ╤Г╤Б╨╗╨╛╨▓╨╕╤П</b>
+      <button class="icon-btn hidden" id="legalClose" aria-label="╨Ч╨░╨║╤А╤Л╤В╤М">тЬХ</button>
+    </div>
+
+    <div class="legal-body">
+      <p class="legal-lead">LoseLine тАФ ╨▒╨╡╤Б╨┐╨╗╨░╤В╨╜╤Л╨╡ ╨╕╨│╤А╤Л ╨╕ ╨░╤А╨║╨░╨┤╤Л ╨╜╨░ ╨▓╨╕╤А╤В╤Г╨░╨╗╤М╨╜╤Л╨╡ ╤В╤Г╨│╤А╨╕╨║╨╕. 18+.</p>
+
+      <h3>╨Ъ╤В╨╛ ╨╛╨┐╨╡╤А╨░╤В╨╛╤А</h3>
+      <p>╨Ю╨┐╨╡╤А╨░╤В╨╛╤А тАФ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А LoseLine <b>@gusisurkovuch</b>. ╨н╤В╨╛ ╤З╨░╤Б╤В╨╜╤Л╨╣
+      ╨╜╨╡╨╝╨╛╨╜╨╡╤В╨╕╨╖╨╕╤А╨╛╨▓╨░╨╜╨╜╤Л╨╣ ╨┐╤А╨╛╨╡╨║╤В: ╤А╨╡╨░╨╗╤М╨╜╤Л╨╡ ╨┤╨╡╨╜╤М╨│╨╕, Telegram Stars ╨╕ ╨┐╨╗╨░╤В╨╡╨╢╨╕ ╨╜╨╡
+      ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╤О╤В╤Б╤П.</p>
+
+      <h3>╨Ъ╨░╨║╨╕╨╡ ╨┤╨░╨╜╨╜╤Л╨╡ ╤Е╤А╨░╨╜╤П╤В╤Б╤П</h3>
+      <ul>
+        <li>Telegram ID ╨╕ <b>@username</b> тАФ ╤З╤В╨╛╨▒╤Л ╨╛╨┤╨╕╨╜ ╨╕╨│╤А╨╛╨▓╨╛╨╣ ╨░╨║╨║╨░╤Г╨╜╤В ╤А╨░╨▒╨╛╤В╨░╨╗ ╨╜╨░ ╤В╨╡╨╗╨╡╤Д╨╛╨╜╨╡ ╨╕ ╨║╨╛╨╝╨┐╤М╤О╤В╨╡╤А╨╡;</li>
+        <li>╨▒╨░╨╗╨░╨╜╤Б, ╨▒╨░╨╜╨║, ╨▓╤А╨╡╨╝╤П ╨┐╨╛╤Б╨╗╨╡╨┤╨╜╨╡╨│╨╛ ╨▒╨╛╨╜╤Г╤Б╨░ ╨╕ ╨╜╨░╨║╨╛╨┐╨╗╨╡╨╜╨╜╨░╤П ╨╕╨│╤А╨╛╨▓╨░╤П ╤Б╤В╨░╤В╨╕╤Б╤В╨╕╨║╨░;</li>
+        <li>╨░╨║╤В╨╕╨▓╨░╤Ж╨╕╨╕ ╨┐╤А╨╛╨╝╨╛╨║╨╛╨┤╨╛╨▓ ╨╕ ╨╖╨░╨┐╨╕╤Б╨╕ ╨╛ ╨▒╨░╨╜╨░╤Е;</li>
+        <li>╨╗╨╛╨║╨░╨╗╤М╨╜╨╛ тАФ ╨╜╨░╤Б╤В╤А╨╛╨╣╨║╨╕ ╨╖╨▓╤Г╨║╨░ ╨╕ ╤Д╨░╨║╤В ╤Б╨╛╨│╨╗╨░╤Б╨╕╤П ╤Б ╤Н╤В╨╕╨╝╨╕ ╤Г╤Б╨╗╨╛╨▓╨╕╤П╨╝╨╕.</li>
+      </ul>
+
+      <h3>╨Ч╨░╤З╨╡╨╝</h3>
+      <p>╨в╨╛╨╗╤М╨║╨╛ ╨┤╨╗╤П ╤А╨░╨▒╨╛╤В╤Л ╨╕╨│╤А╤Л: ╤Б╨╕╨╜╤Е╤А╨╛╨╜╨╕╨╖╨░╤Ж╨╕╤П ╨║╨╛╤И╨╡╨╗╤М╨║╨░, ╨╛╨┤╨╜╨╛╤А╨░╨╖╨╛╨▓╤Л╨╡ ╨┐╤А╨╛╨╝╨╛╨║╨╛╨┤╤Л,
+      ╨▒╨░╨╜-╨╗╨╕╤Б╤В ╨╕ ╨┐╨╛╨┤╨┤╨╡╤А╨╢╨║╨░ ╨╕╨│╤А╨╛╨║╨╛╨▓. ╨Ф╨░╨╜╨╜╤Л╨╡ ╨╜╨╡ ╨┐╤А╨╛╨┤╨░╤О╤В╤Б╤П ╨╕ ╨╜╨╡ ╨┐╨╡╤А╨╡╨┤╨░╤О╤В╤Б╤П
+      ╤А╨╡╨║╨╗╨░╨╝╨╜╤Л╨╝ ╤Б╨╡╤В╤П╨╝.</p>
+
+      <h3>╨У╨┤╨╡ ╨╕ ╨║╨░╨║ ╨┤╨╛╨╗╨│╨╛</h3>
+      <p>╨Ъ╨╛╤И╨╡╨╗╤С╨║ ╨╕ ╨╛╨▒╤Й╨╕╨╡ ╨╖╨░╨┐╨╕╤Б╨╕ ╤Е╤А╨░╨╜╤П╤В╤Б╤П ╨▓ ╨┐╤Г╨▒╨╗╨╕╤З╨╜╨╛╨╝ ╤Б╨╡╤А╨▓╨╕╤Б╨╡ <b>textdb.online</b>.
+      ╨Ъ╨╗╤О╤З╨╕ ╤Б╤В╤А╨╛╤П╤В╤Б╤П ╨╛╤В SHA-256 ╤Е╨╡╤И╨░ ID, ╨░ ╤Б╨╗╤Г╨╢╨╡╨▒╨╜╤Л╨╡ ╨┐╨╛╨╗╤П (ID, @username, ╨┐╤А╨╕╤З╨╕╨╜╤Л
+      ╨▒╨░╨╜╨╛╨▓) ╨╜╨╡ ╨┐╤Г╨▒╨╗╨╕╨║╤Г╤О╤В╤Б╤П ╨╛╤В╨║╤А╤Л╤В╤Л╨╝ ╤В╨╡╨║╤Б╤В╨╛╨╝. ╨н╤В╨╛ ╨┐╤Б╨╡╨▓╨┤╨╛╨╜╨╕╨╝╨╕╨╖╨░╤Ж╨╕╤П ╨╕ ╨╛╨▒╤Д╤Г╤Б╨║╨░╤Ж╨╕╤П,
+      ╨░ ╨╜╨╡ ╨░╨▒╤Б╨╛╨╗╤О╤В╨╜╨░╤П ╨╖╨░╤Й╨╕╤В╨░: TextDB ╨┐╤Г╨▒╨╗╨╕╤З╨╜╤Л╨╣, ╨░ ╨║╨╗╨╕╨╡╨╜╤В╤Б╨║╨╕╨╣ ╨║╨╛╨┤ ╨╝╨╛╨╢╨╜╨╛ ╨╕╨╖╤Г╤З╨╕╤В╤М.
+      ╨Ф╨░╨╜╨╜╤Л╨╡ ╤Е╤А╨░╨╜╤П╤В╤Б╤П, ╨┐╨╛╨║╨░ ╨░╨║╨║╨░╤Г╨╜╤В ╨░╨║╤В╨╕╨▓╨╡╨╜; ╤Б╨╡╤А╨▓╨╕╤Б ╨╝╨╛╨╢╨╡╤В ╤Г╨┤╨░╨╗╨╕╤В╤М ╨╜╨╡╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╨╝╤Л╨╡
+      ╨╖╨░╨┐╨╕╤Б╨╕ ╨┐╨╛╤Б╨╗╨╡ 30 ╨┤╨╜╨╡╨╣ ╨▒╨╡╨╖ ╨╛╨▒╤А╨░╤Й╨╡╨╜╨╕╨╣. ╨Ы╨╛╨║╨░╨╗╤М╨╜╨░╤П ╨║╨╛╨┐╨╕╤П ╨╢╨╕╨▓╤С╤В ╨┤╨╛ ╨╛╤З╨╕╤Б╤В╨║╨╕ ╨┤╨░╨╜╨╜╤Л╤Е
+      ╨▒╤А╨░╤Г╨╖╨╡╤А╨░/Telegram.</p>
+
+      <h3>╨Ъ╨░╨║ ╤Г╨┤╨░╨╗╨╕╤В╤М ╨┤╨░╨╜╨╜╤Л╨╡</h3>
+      <p>╨Э╨░╨┐╨╕╤И╨╕ ╨░╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А╤Г <b>@gusisurkovuch</b> ╨╕ ╤Г╨║╨░╨╢╨╕ ╤Б╨▓╨╛╨╣ Telegram ID ╨╕╨╗╨╕
+      @username ╤Б ╨┐╤А╨╛╤Б╤М╨▒╨╛╨╣ ╨╛╨▒ ╤Г╨┤╨░╨╗╨╡╨╜╨╕╨╕. ╨Ь╤Л ╤Г╨┤╨░╨╗╨╕╨╝ ╨╛╨▒╨╗╨░╤З╨╜╤Л╨╣ ╨║╨╛╤И╨╡╨╗╤С╨║, ╨░╨║╨║╨░╤Г╨╜╤В, ╨╖╨░╨┐╨╕╤Б╨╕
+      ╨┐╤А╨╛╨╝╨╛╨║╨╛╨┤╨╛╨▓ ╨╕ ╨▒╨░╨╜╨░ ╨▓ ╤А╨░╨╖╤Г╨╝╨╜╤Л╨╣ ╤Б╤А╨╛╨║ (╨┤╨╛ 30 ╨┤╨╜╨╡╨╣), ╨╡╤Б╨╗╨╕ ╨╜╨╡╤В ╨╖╨░╨║╨╛╨╜╨╜╤Л╤Е ╨╛╤Б╨╜╨╛╨▓╨░╨╜╨╕╨╣
+      ╤Е╤А╨░╨╜╨╕╤В╤М ╨╕╤Е ╨┤╨░╨╗╤М╤И╨╡. ╨Ы╨╛╨║╨░╨╗╤М╨╜╤Л╨╡ ╨┤╨░╨╜╨╜╤Л╨╡ ╨╝╨╛╨╢╨╜╨╛ ╤Г╨┤╨░╨╗╨╕╤В╤М ╨╛╤З╨╕╤Б╤В╨║╨╛╨╣ ╨┤╨░╨╜╨╜╤Л╤Е ╨▒╤А╨░╤Г╨╖╨╡╤А╨░
+      ╨╕╨╗╨╕ Telegram.</p>
+
+      <h3>╨в╤Г╨│╤А╨╕╨║╨╕ ╨╕ ╨╖╨░╨┐╤А╨╡╤В ╨┐╨╡╤А╨╡╨┤╨░╤З╨╕</h3>
+      <p>╨в╤Г╨│╤А╨╕╨║╨╕ тАФ <b>╨╕╨│╤А╨╛╨▓╨░╤П ╨▓╨░╨╗╤О╤В╨░ ╨▒╨╡╨╖ ╨┤╨╡╨╜╨╡╨╢╨╜╨╛╨╣ ╤Ж╨╡╨╜╨╜╨╛╤Б╤В╨╕</b>. ╨Ш╤Е ╨╜╨╡╨╗╤М╨╖╤П ╨┐╤А╨╛╨┤╨░╨▓╨░╤В╤М,
+      ╨┐╨╛╨║╤Г╨┐╨░╤В╤М, ╨┐╨╡╤А╨╡╨┤╨░╨▓╨░╤В╤М, ╨╛╨▒╨╝╨╡╨╜╨╕╨▓╨░╤В╤М ╨╜╨░ ╨┤╨╡╨╜╤М╨│╨╕, ╤В╨╛╨▓╨░╤А╤Л ╨╕╨╗╨╕ ╤Г╤Б╨╗╤Г╨│╨╕, ╨░ ╤В╨░╨║╨╢╨╡
+      ╨╕╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╤М ╨┤╨╗╤П ╨╗╤О╨▒╤Л╤Е ╤А╨░╤Б╤З╤С╤В╨╛╨▓ ╨▓╨╜╨╡ ╨╕╨│╤А╤Л. ╨Э╨░╤А╤Г╤И╨╡╨╜╨╕╨╡ ╤Н╤В╨╕╤Е ╨┐╤А╨░╨▓╨╕╨╗ ╨▓╨╡╨┤╤С╤В ╨║
+      ╨▒╨╗╨╛╨║╨╕╤А╨╛╨▓╨║╨╡ ╨░╨║╨║╨░╤Г╨╜╤В╨░.</p>
+
+      <h3>18+ ╨╕ ╨▓╨░╨╢╨╜╨╛╨╡ ╨╛╨│╤А╨░╨╜╨╕╤З╨╡╨╜╨╕╨╡</h3>
+      <p>╨Ш╨│╤А╨░ ╨┐╤А╨╡╨┤╨╜╨░╨╖╨╜╨░╤З╨╡╨╜╨░ ╤В╨╛╨╗╤М╨║╨╛ ╨┤╨╗╤П ╤Б╨╛╨▓╨╡╤А╤И╨╡╨╜╨╜╨╛╨╗╨╡╤В╨╜╨╕╤Е. ╨Ч╨┤╨╡╤Б╤М ╨╜╨╡╤В ╤А╨╡╨░╨╗╤М╨╜╤Л╤Е ╤Б╤В╨░╨▓╨╛╨║,
+      ╨▓╤Л╨╕╨│╤А╤Л╤И╨╡╨╣ ╨╕ ╨┐╤А╨╕╨╖╨╛╨▓. ╨Х╤Б╨╗╨╕ ╨╕╨│╤А╨░ ╨┐╨╡╤А╨╡╤Б╤В╨░╤С╤В ╨▒╤Л╤В╤М ╨┤╨╗╤П ╤В╨╡╨▒╤П ╤А╨░╨╖╨▓╨╗╨╡╤З╨╡╨╜╨╕╨╡╨╝ тАФ ╤Б╨┤╨╡╨╗╨░╨╣
+      ╨┐╨╡╤А╨╡╤А╤Л╨▓.</p>
+    </div>
+
+    <div class="legal-checks">
+      <label class="legal-check"><input type="checkbox" id="legalAge"> <span>╨Ь╨╜╨╡ ╨╕╤Б╨┐╨╛╨╗╨╜╨╕╨╗╨╛╤Б╤М 18 ╨╗╨╡╤В.</span></label>
+      <label class="legal-check"><input type="checkbox" id="legalConsent"> <span>╨п ╨┐╤А╨╕╨╜╨╕╨╝╨░╤О ╤Г╤Б╨╗╨╛╨▓╨╕╤П ╨╕ ╨┐╨╛╨╗╨╕╤В╨╕╨║╤Г ╨║╨╛╨╜╤Д╨╕╨┤╨╡╨╜╤Ж╨╕╨░╨╗╤М╨╜╨╛╤Б╤В╨╕.</span></label>
+    </div>
+
+    <button class="primary-btn wide" id="legalAccept">╨Я╨а╨Ш╨Э╨п╨в╨м ╨Ш ╨Ш╨У╨а╨Р╨в╨м</button>
+    <p class="legal-note">╨С╨╡╨╖ ╨╛╨▒╨╡╨╕╤Е ╨│╨░╨╗╨╛╤З╨╡╨║ ╨╕╨│╤А╨░ ╨╜╨╡╨┤╨╛╤Б╤В╤Г╨┐╨╜╨░.</p>
+  </div>
+</div>
+
+<script src="js/sound.js?v=20261215a"></script>
+<script src="js/cloud.js?v=20261215a"></script>
+<script src="js/app.js?v=20261215a"></script>
+<script src="js/privacy.js?v=20261215a"></script>
+<script src="js/slots.js?v=20261215a"></script>
+<script src="js/roulette.js?v=20261215a"></script>
+<script src="js/blackjack.js?v=20261215a"></script>
+<script src="js/poker.js?v=20261215a"></script>
+<script src="js/esports.js?v=20261215a"></script>
+<script src="js/bank.js?v=20261215a"></script>
+<script src="js/promo.js?v=20261215a"></script>
+<script src="js/admin.js?v=20261215a"></script>
+<script src="js/runner.js?v=20261215a"></script>
+  <script src="_rtest.js"></script>
+
+
+
+
+
+
+
+<pre id="__rtest">__RTEST__{"planeCard":false,"planeScreen":false,"planeScript":false,"runnerActive":true,"frameSrc":"runner3d.html?v=20261215a","credited":true,"balDelta":1500,"bal1":11500,"bal0":10000,"credited2":false,"balAfterDedupe":11500,"dedupeOk":true,"afterExit":"screen-menu","iframeHasFallback":true,"rewardMsgBalDelta":700,"errs":[]}__END__</pre></body></html>
