@@ -244,6 +244,21 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const fmt = (n) => Math.floor(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 
+function readParentBalance() {
+  try {
+    const P = window.parent;
+    if (P && P.App && P.App.State && typeof P.App.State.balance === 'number') return P.App.State.balance;
+  } catch (e) {}
+  return null;
+}
+
+function syncHudBalance() {
+  const v = readParentBalance();
+  if (v == null) return;
+  const el = hudBalance;
+  if (el) el.textContent = fmt(v);
+}
+
 function toParent(type, payload) {
   const msg = Object.assign({ type: MSG + type }, payload || {});
   try { window.parent.postMessage(msg, '*'); } catch (e) {}
@@ -256,16 +271,33 @@ function toParent(type, payload) {
       if (P.Runner && P.Runner.__drain) P.Runner.__drain();
       if (P.App && P.App.showScreen) P.App.showScreen('menu');
     } else if (type === 'reward') {
-      if (P.Runner && P.Runner.__credit) P.Runner.__credit(payload && payload.id, payload && payload.amount);
+      // Сначала канонический мост (дедупликация по id).
+      if (P.Runner && P.Runner.__credit) {
+        P.Runner.__credit(payload && payload.id, payload && payload.amount);
+      } else if (P.App && P.App.addBalance) {
+        // Резервный прямой путь: начисляем сразу, дедупликация в localStorage.
+        const id = String((payload && payload.id) || '');
+        const amount = Math.floor(Number(payload && payload.amount) || 0);
+        if (amount > 0) {
+          let credited = [];
+          try { credited = JSON.parse(localStorage.getItem('loseline_runner3d_credited_v1') || '[]') || []; } catch (e) { credited = []; }
+          if (!id || credited.indexOf(id) === -1) {
+            P.App.addBalance(amount);
+            if (id) {
+              credited.push(id);
+              if (credited.length > 400) credited.splice(0, credited.length - 400);
+              try { localStorage.setItem('loseline_runner3d_credited_v1', JSON.stringify(credited)); } catch (e) {}
+            }
+          }
+        }
+      }
+      syncHudBalance();
     } else if (type === 'toast') {
       if (P.App && P.App.toast) P.App.toast(String(payload && payload.text || ''));
     } else if (type === 'requestfullscreen') {
       if (P.App && P.App.expandMiniApp) P.App.expandMiniApp();
     } else if (type === 'ready') {
-      // Ответим актуальным балансом, если мост доступен.
-      if (P.App && P.State && typeof P.App.State.balance === 'number') {
-        /* no-op: родитель сам шлёт balance */
-      }
+      syncHudBalance();
     }
   } catch (e) {}
 }
@@ -632,11 +664,10 @@ function collectCoin() {
   state.coins++;
   state.score += 120 * state.mult;
   beep(880, 0.08, 'sine', 0.045);
-  // Зачисляем каждую монету сразу: даже если забег оборвётся,
-  // монеты уже будут в очереди на баланс.
+  // Начисляем сразу на баланс при каждом подборе монеты.
   flush();
+  syncHudBalance();
 }
-
 function collectPower(mult) {
   const improved = mult > state.mult;
   state.mult = Math.max(state.mult, mult);
@@ -850,6 +881,7 @@ function update(dt) {
 
   state.flushTimer -= dt;
   if (state.flushTimer <= 0) { flush(); state.flushTimer = FLUSH_MS / 1000; }
+  syncHudBalance();
   updateHud();
 }
 
@@ -1007,11 +1039,14 @@ window.addEventListener('message', (e) => {
   if (d.type === MSG + 'activate') {
     last = performance.now();
     resize();
+    syncHudBalance();
     toParent('requestfullscreen');
   }
 });
 
 updateHud();
+syncHudBalance();
+setInterval(syncHudBalance, 300);
 toParent('ready');
 toParent('requestfullscreen');
 </script>
