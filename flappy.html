@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#4ec0ca">
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="flappy.css?v=20261217b">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="Flappy Bird game" role="img"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="score-wrap">
+        <div id="score" class="score">0</div>
+        <div id="scorePop" class="score-pop" aria-hidden="true">+1</div>
+      </div>
+      <button id="soundBtnHud" class="icon-btn sound-fab" type="button" aria-label="Переключить звук" aria-pressed="true" title="Звук">
+        <svg class="icon icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="M15 9a4 4 0 0 1 0 6"/>
+          <path d="M19 5a8 8 0 0 1 0 14"/>
+        </svg>
+        <svg class="icon icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="M16 9l5 5"/>
+          <path d="M21 9l-5 5"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main menu -->
+    <div id="menuOverlay" class="overlay">
+      <div class="panel menu-panel">
+        <p class="eyebrow">ARCADE CLASSIC</p>
+        <h1 class="game-title">
+          <span class="title-word title-word-a">Flappy</span>
+          <span class="title-word title-word-b">Bird</span>
+        </h1>
+        <p class="subtitle">Лети между трубами и побей свой рекорд</p>
+
+        <div class="bird-preview" aria-hidden="true">
+          <div class="preview-bob">
+            <svg viewBox="0 0 120 90" class="preview-bird" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="pbBody" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe76a"/>
+                  <stop offset="100%" stop-color="#f2b93b"/>
+                </linearGradient>
+                <linearGradient id="pbWing" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#fff3a8"/>
+                  <stop offset="100%" stop-color="#f0c45a"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="56" cy="50" rx="38" ry="28" fill="url(#pbBody)" stroke="#7a4a1e" stroke-width="3"/>
+              <ellipse cx="60" cy="60" rx="22" ry="14" fill="#fff2c9" opacity="0.95"/>
+              <circle cx="76" cy="40" r="12" fill="#fff" stroke="#7a4a1e" stroke-width="2.5"/>
+              <circle cx="80" cy="40" r="5" fill="#2b2b2b"/>
+              <circle cx="82" cy="38" r="1.8" fill="#fff"/>
+              <path d="M90 48 L112 54 L90 60 Z" fill="#ff8a3d" stroke="#7a4a1e" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M28 54 C16 48, 10 56, 18 66 C28 70, 42 66, 48 58 Z" fill="url(#pbWing)" stroke="#7a4a1e" stroke-width="2.5"/>
+              <circle cx="42" cy="33" r="4" fill="#fff" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="best-card">
+          <span class="best-label">РЕКОРД</span>
+          <span id="menuBest" class="best-value">0</span>
+        </div>
+
+        <button id="playBtn" class="btn btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          ИГРАТЬ
+        </button>
+
+        <div class="menu-actions">
+          <button id="soundBtnMenu" class="btn btn-secondary btn-small" type="button" aria-pressed="true">
+            <span class="sound-label-on">🔊 Звук: вкл</span>
+            <span class="sound-label-off">🔇 Звук: выкл</span>
+          </button>
+          <button id="fullscreenBtnMenu" class="btn btn-secondary btn-small" type="button" aria-pressed="false">
+            ⛶ На весь экран
+          </button>
+          <button id="exitBtnMenu" class="btn btn-secondary btn-small" type="button">
+            ← В меню LoseLine
+          </button>
+        </div>
+
+        <p class="hint">Тап / пробел / клик — взмах</p>
+      </div>
+    </div>
+
+    <!-- Ready overlay -->
+    <div id="readyOverlay" class="overlay overlay-transparent hidden" aria-hidden="true">
+      <div class="ready-hint">
+        <div class="ready-title">ГОТОВ?</div>
+        <div class="ready-sub">Нажми, чтобы взлететь</div>
+        <div class="tap-indicator" aria-hidden="true">
+          <span class="tap-ring"></span>
+          <span class="tap-hand">👆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="pauseOverlay" class="overlay overlay-dim hidden" aria-hidden="true">
+      <div class="panel pause-panel">
+        <div class="panel-icon">⏸</div>
+        <h2 class="panel-title">ПАУЗА</h2>
+        <p class="panel-sub">Игра приостановлена</p>
+        <button id="resumeBtn" class="btn btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          ПРОДОЛЖИТЬ
+        </button>
+        <button id="pauseMenuBtn" class="btn btn-secondary" type="button">В МЕНЮ LOSELINE</button>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div id="gameOverOverlay" class="overlay overlay-dim hidden" aria-hidden="true">
+      <div class="panel gameover-panel">
+        <div class="panel-icon sad">💥</div>
+        <h2 class="panel-title over-title">ИГРА ОКОНЧЕНА</h2>
+
+        <div class="result-card">
+          <div class="result-row">
+            <span class="result-label">СЧЁТ</span>
+            <span id="finalScore" class="result-value">0</span>
+          </div>
+          <div class="result-divider"></div>
+          <div class="result-row">
+            <span class="result-label">РЕКОРД</span>
+            <span id="finalBest" class="result-value best">0</span>
+          </div>
+          <div id="newBestBadge" class="new-best hidden">НОВЫЙ РЕКОРД!</div>
+        </div>
+
+        <button id="restartBtn" class="btn btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">↻</span>
+          ЗАНОВО
+        </button>
+        <button id="menuBtn" class="btn btn-secondary" type="button">В МЕНЮ LOSELINE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="flappy-game.js?v=20261217b"></script>
+</body>
+</html>

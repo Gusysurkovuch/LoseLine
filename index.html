@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -11,7 +11,7 @@
 <script>
 /* Telegram кеширует Mini App по URL — принудительно обновляем версию. */
 (function () {
-  var V = '20261215b';
+  var V = '20261217b';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== V) {
@@ -26,7 +26,7 @@
 })();
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=20261215b">
+<link rel="stylesheet" href="css/style.css?v=20261217b">
 <!-- Критичные правила fullscreen лежат прямо в HTML: внешний CSS может
      закешироваться Telegram, а игра всё равно должна занимать весь экран. -->
 <style id="runner-critical-css">
@@ -49,8 +49,9 @@
     touch-action:pan-y;
   }
   body.legal-open .app,
-  body.runner-active .app{overflow:hidden}
-  #screen-runner{
+  body.runner-active .app,body.flappy-active .app{overflow:hidden}
+  #screen-runner,
+  #screen-flappy{
     position:fixed !important; inset:0 !important; left:0 !important; top:0 !important;
     right:0 !important; bottom:0 !important;
     display:none !important; width:100vw !important;
@@ -61,7 +62,10 @@
     box-shadow:none !important; overflow:hidden !important;
     animation:none !important; transform:none !important; z-index:2147483646 !important;
   }
+  #screen-flappy{ background:#4ec0ca !important; }
   #screen-runner.active{display:block !important}
+  #screen-flappy.active{display:block !important}
+  #flappyFrame,
   #runner3dFrame{
     position:fixed !important; inset:0 !important; left:0 !important; top:0 !important;
     right:0 !important; bottom:0 !important;
@@ -74,6 +78,7 @@
     touch-action:none !important; overscroll-behavior:none !important;
     z-index:2147483647 !important;
   }
+  #flappyFrame{ background:#4ec0ca !important; }
   .screen-runner3d .runner-note{display:none !important}
   body.runner-active{overflow:hidden !important; margin:0 !important; padding:0 !important; max-width:100% !important}
   body.runner-active .app{
@@ -144,9 +149,16 @@
         <span class="gc-play">Играть →</span>
       </button><button class="game-card gc-runner" data-game="runner">
         <span class="gc-emoji">🏃</span>
-        <span class="gc-title">Побег по крышам</span>
-        <span class="gc-desc">3 полосы · монеты · временные ×2 / ×3 / ×5 / ×10</span>
-        <span class="gc-play">Бежать →</span>
+        <span class="gc-title">Раннер по крышам</span>
+        <span class="gc-desc">3 полосы, монеты и рекорды</span>
+        <span class="gc-play">Играть →</span>
+      </button>
+
+      <button class="game-card gc-flappy" data-game="flappy">
+        <span class="gc-emoji">🐤</span>
+        <span class="gc-title">Flappy Bird</span>
+        <span class="gc-desc">Тапай, лети между трубами и получай 1–10 млн за каждое очко</span>
+        <span class="gc-play">Играть →</span>
       </button>
 
       <button class="game-card gc-esports" data-game="esports">
@@ -424,11 +436,17 @@
   </main>
 
   <!-- ================= РАННЕР 3D ================= -->
+    <!-- ================= РАННЕР 3D ================= -->
   <main id="screen-runner" class="screen screen-runner3d">
-    <iframe id="runner3dFrame" src="runner3d.html?v=20261215b" title="Побег по крышам — 3D" allow="fullscreen"></iframe>
+    <iframe id="runner3dFrame" src="runner3d.html?v=20261217b" title="Раннер по крышам 3D" allow="fullscreen"></iframe>
     <p class="hint runner-note">
-      Монеты автоматически переводятся на баланс. Свайпы: влево/вправо — полоса, вверх — прыжок, вниз — подкат.
+      Управление: стрелки/свайп — движение, вверх — прыжок, вниз — слайд.
     </p>
+  </main>
+
+  <!-- ================= FLAPPY BIRD ================= -->
+  <main id="screen-flappy" class="screen screen-flappy">
+    <iframe id="flappyFrame" src="flappy.html?v=20261217b" title="Flappy Bird" allow="fullscreen"></iframe>
   </main>
 
   <!-- ================= АДМИН-ПАНЕЛЬ ================= -->
@@ -524,7 +542,7 @@
   </main>
 
   <footer class="footer">
-    LoseLine · игры на виртуальные тугрики · 18+ · v4FULL17
+    LoseLine · игры на виртуальные тугрики · 18+ · v4FULL19
     <br>
     <button class="link-btn footer-link" id="legalFooterBtn">Условия и конфиденциальность</button>
   </footer>
@@ -654,19 +672,20 @@
   </div>
 </div>
 
-<script src="js/sound.js?v=20261215b"></script>
-<script src="js/cloud.js?v=20261215b"></script>
-<script src="js/app.js?v=20261215b"></script>
-<script src="js/privacy.js?v=20261215b"></script>
-<script src="js/slots.js?v=20261215b"></script>
-<script src="js/roulette.js?v=20261215b"></script>
-<script src="js/blackjack.js?v=20261215b"></script>
-<script src="js/poker.js?v=20261215b"></script>
-<script src="js/esports.js?v=20261215b"></script>
-<script src="js/bank.js?v=20261215b"></script>
-<script src="js/promo.js?v=20261215b"></script>
-<script src="js/admin.js?v=20261215b"></script>
-<script src="js/runner.js?v=20261215b"></script>
+<script src="js/sound.js?v=20261217b"></script>
+<script src="js/cloud.js?v=20261217b"></script>
+<script src="js/app.js?v=20261217b"></script>
+<script src="js/privacy.js?v=20261217b"></script>
+<script src="js/slots.js?v=20261217b"></script>
+<script src="js/roulette.js?v=20261217b"></script>
+<script src="js/blackjack.js?v=20261217b"></script>
+<script src="js/poker.js?v=20261217b"></script>
+<script src="js/esports.js?v=20261217b"></script>
+<script src="js/bank.js?v=20261217b"></script>
+<script src="js/promo.js?v=20261217b"></script>
+<script src="js/admin.js?v=20261217b"></script>
+<script src="js/runner.js?v=20261217b"></script>
+<script src="js/flappy.js?v=20261217b"></script>
 </body>
 </html>
 
