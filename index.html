@@ -11,7 +11,7 @@
 <script>
 /* Telegram кеширует Mini App по URL — принудительно обновляем версию. */
 (function () {
-  var V = '20261217e';
+  var V = '20261217f';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== V) {
@@ -26,7 +26,7 @@
 })();
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=20261217e">
+<link rel="stylesheet" href="css/style.css?v=20261217f">
 <!-- Критичные правила fullscreen лежат прямо в HTML: внешний CSS может
      закешироваться Telegram, а игра всё равно должна занимать весь экран. -->
 <style id="runner-critical-css">
@@ -154,7 +154,7 @@
         <span class="gc-play">Играть →</span>
       </button>
 
-      <button class="game-card gc-flappy" data-game="flappy">
+      <button class="game-card gc-flappy" data-game="flappy" onclick="window.App&&App.showScreen('flappy')">
         <span class="gc-emoji">🐤</span>
         <span class="gc-title">Flappy Bird</span>
         <span class="gc-desc">Тапай, лети между трубами и получай 1–10 млн за каждое очко</span>
@@ -438,7 +438,7 @@
   <!-- ================= РАННЕР 3D ================= -->
     <!-- ================= РАННЕР 3D ================= -->
   <main id="screen-runner" class="screen screen-runner3d">
-    <iframe id="runner3dFrame" src="runner3d.html?v=20261217e" title="Раннер по крышам 3D" allow="fullscreen"></iframe>
+    <iframe id="runner3dFrame" src="runner3d.html?v=20261217f" title="Раннер по крышам 3D" allow="fullscreen"></iframe>
     <p class="hint runner-note">
       Управление: стрелки/свайп — движение, вверх — прыжок, вниз — слайд.
     </p>
@@ -446,7 +446,7 @@
 
   <!-- ================= FLAPPY BIRD ================= -->
   <main id="screen-flappy" class="screen screen-flappy">
-    <iframe id="flappyFrame" src="flappy.html?v=20261217e" title="Flappy Bird" allow="fullscreen"></iframe>
+    <iframe id="flappyFrame" src="flappy.html?v=20261217f" title="Flappy Bird" allow="fullscreen"></iframe>
   </main>
 
   <!-- ================= АДМИН-ПАНЕЛЬ ================= -->
@@ -542,7 +542,7 @@
   </main>
 
   <footer class="footer">
-    LoseLine · игры на виртуальные тугрики · 18+ · v4FULL22
+    LoseLine · игры на виртуальные тугрики · 18+ · v4FULL23
     <br>
     <button class="link-btn footer-link" id="legalFooterBtn">Условия и конфиденциальность</button>
   </footer>
@@ -606,7 +606,7 @@
   </div>
 </div>
 
-<div class="legal-overlay hidden" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+<div class="legal-overlay hidden" id="legalOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
   <div class="legal-card">
     <div class="legal-head">
       <b id="legalTitle">📄 Политика конфиденциальности и условия</b>
@@ -672,20 +672,20 @@
   </div>
 </div>
 
-<script src="js/sound.js?v=20261217e"></script>
-<script src="js/cloud.js?v=20261217e"></script>
-<script src="js/app.js?v=20261217e"></script>
-<script src="js/privacy.js?v=20261217e"></script>
-<script src="js/slots.js?v=20261217e"></script>
-<script src="js/roulette.js?v=20261217e"></script>
-<script src="js/blackjack.js?v=20261217e"></script>
-<script src="js/poker.js?v=20261217e"></script>
-<script src="js/esports.js?v=20261217e"></script>
-<script src="js/bank.js?v=20261217e"></script>
-<script src="js/promo.js?v=20261217e"></script>
-<script src="js/admin.js?v=20261217e"></script>
-<script src="js/runner.js?v=20261217e"></script>
-<script src="js/flappy.js?v=20261217e"></script>
+<script src="js/sound.js?v=20261217f"></script>
+<script src="js/cloud.js?v=20261217f"></script>
+<script src="js/app.js?v=20261217f"></script>
+<script src="js/privacy.js?v=20261217f"></script>
+<script src="js/slots.js?v=20261217f"></script>
+<script src="js/roulette.js?v=20261217f"></script>
+<script src="js/blackjack.js?v=20261217f"></script>
+<script src="js/poker.js?v=20261217f"></script>
+<script src="js/esports.js?v=20261217f"></script>
+<script src="js/bank.js?v=20261217f"></script>
+<script src="js/promo.js?v=20261217f"></script>
+<script src="js/admin.js?v=20261217f"></script>
+<script src="js/runner.js?v=20261217f"></script>
+<script src="js/flappy.js?v=20261217f"></script>
 </body>
 </html>
 
